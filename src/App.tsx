@@ -60,9 +60,9 @@ const DEFAULT_PROFILE = {
   sponsorCode: SPONSOR_CODE,
   portraitUrl: '/photo-hero.jpg',
   heroHeadlineBn: 'নেতৃত্ব, জ্ঞান ও সহযোগিতার মাধ্যমে নতুন সম্ভাবনার পথে।',
-  heroSubheadingBn: '২ বছরের অভিজ্ঞতা ও ২০+ সদস্যের টিম নিয়ে DXN সম্পর্কে জানুন, পণ্য সম্পর্কে সচেতন হোন এবং একটি সহযোগিতামূলক টিমের সঙ্গে আপনার শেখা ও এগিয়ে যাওয়ার যাত্রা শুরু করুন।',
+  heroSubheadingBn: '২ বছরের অভিজ্ঞতা ও ১০,০০০+ সদস্যের টিম নিয়ে DXN সম্পর্কে জানুন, পণ্য সম্পর্কে সচেতন হোন এবং একটি সহযোগিতামূলক টিমের সঙ্গে আপনার শেখা ও এগিয়ে যাওয়ার যাত্রা শুরু করুন।',
   introHeadlineBn: 'পরিচয়ের চেয়েও গুরুত্বপূর্ণ হলো কাজের ধরন, দৃষ্টিভঙ্গি ও মানুষের পাশে থাকার মানসিকতা।',
-  bioBn: 'আমি ওমর ফারুক ভূঁইয়া—বাংলাদেশ থেকে কাজ করা একজন DXN Brand Ambassador & Distributor Partner, ডিস্ট্রিবিউটর এবং টিম লিডার। ২ বছরের অভিজ্ঞতায় আমার টিমে ২০+ সদস্য যুক্ত হয়েছেন। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা। আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।',
+  bioBn: 'আমি ওমর ফারুক ভূঁইয়া—বাংলাদেশ থেকে কাজ করা একজন DXN Brand Ambassador & Distributor Partner, ডিস্ট্রিবিউটর এবং টিম লিডার। ২ বছরের অভিজ্ঞতায় আমার টিমে ১০,০০০+ সদস্য যুক্ত হয়েছেন। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা। আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।',
   seoTitle: 'Omar Faruk Bhuiya | DXN Brand Ambassador & Distributor Partner & Team Leader in Bangladesh',
   seoDescription: 'Official personal brand headquarters of Omar Faruk Bhuiya, DXN Brand Ambassador & Distributor Partner and Team Leader in Bangladesh. Learn about DXN, products, registration, and book a personal meeting.',
   canonicalUrl: 'https://omarfarukbhuiya.com',
@@ -449,7 +449,7 @@ const iconByName = (name) => ICON_MAP[name] || Sparkles;
 
 const DEFAULT_SITE = {
   accentColor: '#7c56e8',
-  heroBadges: [{ id: 'hb0', value: '', label: 'Entrepreneur' }, { id: 'hb1', value: '2 Years', label: 'Experience' }, { id: 'hb2', value: '20+', label: 'Members Joined' }, { id: 'hb3', value: '', label: 'Team Leader' }],
+  heroBadges: [{ id: 'hb0', value: '', label: 'Entrepreneur' }, { id: 'hb1', value: '2 Years', label: 'Experience' }, { id: 'hb2', value: '10,000+', label: 'Members Joined' }, { id: 'hb3', value: '', label: 'Team Leader' }],
   identities: PROFESSIONAL_IDENTITIES.map(({ icon, ...rest }) => ({ ...rest, iconName: Object.keys(ICON_MAP).find((k) => ICON_MAP[k] === icon) || 'Award' })),
   whyConnect: WHY_CONNECT_CARDS.map(({ icon, ...rest }, i) => ({ id: 'wc' + (i + 1), ...rest, iconName: Object.keys(ICON_MAP).find((k) => ICON_MAP[k] === icon) || 'Sparkles' })),
   conversionSteps: CONVERSION_STEPS,

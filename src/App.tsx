@@ -986,11 +986,12 @@ function Navbar({ route, navigate, profile, scrollToContact, texts = DEFAULT_SIT
                 key={item.id}
                 type="button"
                 onClick={() => navigate(item.id)}
-                className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
+                className={`px-4 py-2 rounded-xl text-sm font-semibold transition border ${
                   active
-                    ? 'bg-[#1b1d28] text-white border border-[#D7BD91]/30'
-                    : 'text-[#A7A9B4] hover:text-white hover:bg-white/[0.04]'
+                    ? 'text-white border-[#7c56e8] bg-gradient-to-r from-[#7c56e8] to-[#5b3df0]'
+                    : 'text-[#D7BD91] border-[#D7BD91]/25 bg-[#161822] hover:text-white hover:border-[#7c56e8]/60 hover:bg-[#1e1a33]'
                 }`}
+                style={active ? { boxShadow: '0 4px 16px rgba(124, 86, 232, 0.35)' } : undefined}
               >
                 {item.label}
               </button>
@@ -999,7 +1000,7 @@ function Navbar({ route, navigate, profile, scrollToContact, texts = DEFAULT_SIT
           <button
             type="button"
             onClick={scrollToContact}
-            className="px-4 py-2 rounded-xl text-sm font-medium text-[#A7A9B4] hover:text-white hover:bg-white/[0.04] transition"
+            className="px-4 py-2 rounded-xl text-sm font-semibold text-[#D7BD91] border border-[#D7BD91]/25 bg-[#161822] hover:text-white hover:border-[#7c56e8]/60 hover:bg-[#1e1a33] transition"
           >
             {texts.navContact}
           </button>

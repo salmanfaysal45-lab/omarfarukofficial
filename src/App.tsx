@@ -65,7 +65,11 @@ const DEFAULT_PROFILE = {
   bioBn: 'আমি ওমর ফারুক ভূঁইয়া—বাংলাদেশ থেকে কাজ করা একজন DXN Ambassador, ডিস্ট্রিবিউটর এবং টিম লিডার। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা। আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।',
   seoTitle: 'Omar Faruk Bhuiya | DXN Ambassador, Distributor & Team Leader in Bangladesh',
   seoDescription: 'Official personal brand headquarters of Omar Faruk Bhuiya, DXN Ambassador and Team Leader in Bangladesh. Learn about DXN, products, registration, and book a personal meeting.',
-  canonicalUrl: 'https://omarfarukbhuiya.com'
+  canonicalUrl: 'https://omarfarukbhuiya.com',
+  email: 'official.omarfaruk.dxn@gmail.com',
+  address: 'Bangladesh',
+  portraitSubtitle: 'DXN Distributor • Team Leader • Business Mentor',
+  monogram: 'OFB'
 };
 
 const PROFESSIONAL_IDENTITIES = [
@@ -432,6 +436,118 @@ const MEETING_TYPES = [
   { id: 'general', en: 'General Consultation', bn: 'সাধারণ পরামর্শ ও প্রশ্নোত্তর' }
 ];
 
+
+// ============================================================================
+// 2B. EDITABLE SITE CONTENT (WordPress-like CMS data; defaults = live content)
+// ============================================================================
+const ICON_MAP = {
+  Award, Users, Compass, Briefcase, Target, TrendingUp, MessageCircle, Mic,
+  HeartHandshake, Network, Sparkles, UserCheck, Lightbulb, Shield, ShieldCheck,
+  BookOpen, Package, UserPlus, Globe, Layers, Clock, CheckSquare, Sliders, Calendar, Phone, Mail, MapPin
+};
+const iconByName = (name) => ICON_MAP[name] || Sparkles;
+
+const DEFAULT_SITE = {
+  accentColor: '#7c56e8',
+  heroBadges: [],
+  identities: PROFESSIONAL_IDENTITIES.map(({ icon, ...rest }) => ({ ...rest, iconName: Object.keys(ICON_MAP).find((k) => ICON_MAP[k] === icon) || 'Award' })),
+  whyConnect: WHY_CONNECT_CARDS.map(({ icon, ...rest }, i) => ({ id: 'wc' + (i + 1), ...rest, iconName: Object.keys(ICON_MAP).find((k) => ICON_MAP[k] === icon) || 'Sparkles' })),
+  conversionSteps: CONVERSION_STEPS,
+  philosophy: LEADERSHIP_PHILOSOPHY.map((x, i) => ({ id: 'ph' + (i + 1), ...x })),
+  methodology: TEAM_METHODOLOGY.map((x, i) => ({ id: 'tm' + (i + 1), ...x })),
+  faqs: GUIDE_FAQS.map((x, i) => ({ id: 'faq' + (i + 1), ...x })),
+  meetingTypes: MEETING_TYPES,
+  contactTopics: ['DXN পরিচিতি', 'পণ্য সম্পর্কে তথ্য', 'রেজিস্ট্রেশন সহায়তা', 'টিম গাইডলাইন', 'সাধারণ জিজ্ঞাসা'],
+  texts: {
+    navHome: 'হোম', navAbout: 'পরিচিতি ও নেতৃত্ব', navGuide: 'DXN গাইড', navMeeting: 'মিটিং', navContact: 'যোগাযোগ',
+    navBookMeeting: 'Book a Meeting', navWhatsapp: 'WhatsApp', navRegistration: 'DXN Registration',
+    heroCtaRegister: 'DXN-এ রেজিস্ট্রেশন করুন', heroCtaMeeting: 'একটি মিটিং বুক করুন', heroCtaWhatsapp: 'WhatsApp-এ কথা বলুন', heroCtaAbout: 'আমার সম্পর্কে জানুন',
+    introEyebrow: 'PERSONAL BRAND',
+    introBody2: '{t.introBody2}',
+    introCta1: 'Leadership Philosophy দেখুন', introCta2: 'DXN সম্পর্কে জানুন',
+    rolesEyebrow: 'PROFESSIONAL ROLES', rolesHeading: 'পেশাদার পরিচয় ও কাজের ক্ষেত্র',
+    capsEyebrow: 'LEADERSHIP EXPERTISE • 24 CAPABILITIES', capsHeading: 'নেতৃত্ব, মেন্টরশিপ ও ব্যবসায়িক দক্ষতা',
+    whyEyebrow: 'TRUST & MENTORSHIP', whyHeading: 'কেন ওমর ফারুক ভূঁইয়ার সঙ্গে যুক্ত হবেন?',
+    whySub: '{t.whySub}',
+    guideEyebrow: 'DXN KNOWLEDGE RESOURCE',
+    guideHeading: 'DXN কী? কোম্পানির পরিচিতি, পণ্য, ডিস্ট্রিবিউটরশিপ এবং ব্যবসায়িক কাঠামো সম্পর্কে বিস্তারিত গাইড',
+    guideBody: '{t.guideBody}',
+    guideCta: 'DXN সম্পর্কে বিস্তারিত জানুন',
+    consultEyebrow: 'ONE-ON-ONE CONSULTATION',
+    consultHeading: '{t.consultHeading}',
+    consultBody: '{t.consultBody}',
+    consultCta1: 'Book a Personal Meeting', consultCta2: 'WhatsApp Consultation', consultCta3: 'Messenger',
+    regEyebrow: 'OFFICIAL DXN REGISTRATION', regHeading: 'আপনার DXN যাত্রার প্রথম ধাপ শুরু করুন।',
+    regBody: '{t.regBody}',
+    regCta1: 'DXN Distributor Registration শুরু করুন', regCta2: '{t.regCta2}',
+    sponsorLabel: 'Official DXN Sponsor Code', sponsorCopy: 'কপি করুন',
+    sponsorNote: 'অফিশিয়াল রেজিস্ট্রেশন লিংকে এই স্পন্সর কোডটি স্বয়ংক্রিয়ভাবে সংযুক্ত রয়েছে।', sponsorCta: 'DXN Registration',
+    contactEyebrow: 'DIRECT COMMUNICATION', contactHeading: 'সরাসরি যোগাযোগ করুন',
+    contactBody: '{t.contactBody}',
+    contactSubmit: 'বার্তা পাঠান',
+    aboutEyebrow: 'ABOUT & LEADERSHIP', aboutHeading: 'একটি পরিচয় নয়, একটি দৃষ্টিভঙ্গি।',
+    aboutBody2: '{t.aboutBody2}',
+    philosophyEyebrow: 'LEADERSHIP PHILOSOPHY',
+    philosophyHeading: '{t.philosophyHeading}',
+    aboutCapsEyebrow: '24 CORE CAPABILITIES', aboutCapsHeading: 'ক্যাটাগরি অনুযায়ী নেতৃত্ব ও দক্ষতা',
+    methodEyebrow: '8-STEP GUIDANCE FRAMEWORK', methodHeading: 'টিম ডেভেলপমেন্ট ও শেখার ধাপসমূহ',
+    methodNote: '{t.methodNote}',
+    faqEyebrow: 'FREQUENTLY ASKED QUESTIONS', faqHeading: 'সাধারণ প্রশ্নোত্তর',
+    aboutCtaHeading: '“পরিচিত হোন, প্রশ্ন করুন এবং নিজের সিদ্ধান্ত নিজে বুঝে নিন।”',
+    guidePageEyebrow: 'DXN KNOWLEDGE & BUSINESS GUIDE', guideReadTime: '{t.guideReadTime}',
+    guidePageHeading: 'DXN কী? কোম্পানির পরিচিতি, পণ্য, ডিস্ট্রিবিউটরশিপ এবং ব্যবসায়িক কাঠামো সম্পর্কে বিস্তারিত গাইড',
+    tocTitle: '{t.tocTitle}',
+    meetingEyebrow: 'TIMEZONE: ASIA/DHAKA (BST, UTC+6)', meetingHeading: 'চলুন সরাসরি কথা বলি',
+    footerQuote: '“নেতৃত্বের পরিচয় কথায় নয়, মানুষের সঙ্গে কাজের মাধ্যমে। জ্ঞান, সহযোগিতা এবং দায়িত্বশীলতার সঙ্গে এগিয়ে চলার একটি যাত্রা।”',
+    footerNavHeading: 'Navigation', footerContactHeading: 'Direct Contact',
+    footerCopyright: 'Independent DXN Distributor & Ambassador Platform.',
+    privacyTitle: 'Privacy Policy (গোপনীয়তা নীতিমালা)',
+    privacyBody: 'এই ওয়েবসাইটটি ওমর ফারুক ভূঁইয়ার ব্যক্তিগত ব্র্যান্ডিং ও তথ্যভিত্তিক প্ল্যাটফর্ম। মিটিং বুকিং বা যোগাযোগ ফর্মের মাধ্যমে আপনি যে নাম, ফোন নম্বর, ইমেইল বা বার্তা প্রদান করেন, তা শুধুমাত্র আপনার অনুরোধের উত্তর দেওয়া এবং মিটিং সমন্বয়ের জন্য ব্যবহৃত হয়।\n\nআমরা কখনোই আপনার DXN অ্যাকাউন্টের পাসওয়ার্ড, ব্যাংক তথ্য বা অপ্রয়োজনীয় সংবেদনশীল তথ্য সংগ্রহ করি না। আপনার তথ্য কোনো তৃতীয় পক্ষের কাছে বিক্রয় করা হয় না।\n\nঅফিশিয়াল DXN ডিস্ট্রিবিউটর রেজিস্ট্রেশন সরাসরি DXN-এর অফিশিয়াল পোর্টাল (eworld.dxn2u.com)-এ সম্পন্ন হয় এবং সেখানে DXN-এর নিজস্ব গোপনীয়তা নীতিমালা প্রযোজ্য।',
+    termsTitle: 'Terms of Use & Ethical Disclaimer',
+    termsBody: 'Independent Distributor Notice: এটি ওমর ফারুক ভূঁইয়ার ব্যক্তিগত ও স্বাধীন ডিস্ট্রিবিউটর প্ল্যাটফর্ম; এটি DXN Holdings Bhd-এর কর্পোরেট ওয়েবসাইট নয়।\n\nNo Income Guarantee: এই ওয়েবসাইটে কোনো নিশ্চিত আয়, নির্দিষ্ট পদোন্নতি বা আর্থিক স্বাধীনতার প্রতিশ্রুতি দেওয়া হয় না। যেকোনো ব্যবসায়িক ফলাফল ব্যক্তির নিজস্ব প্রচেষ্টা, দক্ষতা এবং সময় দেওয়ার ওপর নির্ভরশীল।\n\nMedical Disclaimer: গ্যানোডার্মা বা DXN-এর কোনো পণ্য কোনো রোগ নিরাময়, চিকিৎসা বা প্রতিরোধের ওষুধ নয়। স্বাস্থ্যগত যেকোনো বিষয়ে নিবন্ধিত চিকিৎসকের পরামর্শ নিন।'
+  }
+};
+const mergeSite = (saved) => {
+  if (!saved) return DEFAULT_SITE;
+  const out = { ...DEFAULT_SITE, ...saved, texts: { ...DEFAULT_SITE.texts, ...(saved.texts || {}) } };
+  return out;
+};
+
+// Compress an uploaded image to a JPEG data URL under ~700KB (Firestore doc limit guard)
+const compressImageFile = (file, maxBytes = 700 * 1024) => new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onerror = reject;
+  reader.onload = () => {
+    const img = new Image();
+    img.onerror = reject;
+    img.onload = () => {
+      let { width, height } = img;
+      const maxDim = 1400;
+      if (Math.max(width, height) > maxDim) {
+        const r = maxDim / Math.max(width, height);
+        width = Math.round(width * r); height = Math.round(height * r);
+      }
+      const canvas = document.createElement('canvas');
+      const render = (w, h, q) => {
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        return canvas.toDataURL('image/jpeg', q);
+      };
+      let q = 0.85;
+      let url = render(width, height, q);
+      while (url.length * 0.75 > maxBytes && q > 0.35) { q -= 0.1; url = render(width, height, q); }
+      while (url.length * 0.75 > maxBytes && width > 400) {
+        width = Math.round(width * 0.8); height = Math.round(height * 0.8);
+        url = render(width, height, q);
+      }
+      if (url.length * 0.75 > maxBytes) { reject(new Error('Image too large even after compression')); return; }
+      resolve(url);
+    };
+    img.src = reader.result as string;
+  };
+  reader.readAsDataURL(file);
+});
+
 // ============================================================================
 // 3. REUSABLE LUXURY DESIGN PRIMITIVES (EXACT MATCH TO SCREENSHOT_20.PNG)
 // ============================================================================
@@ -772,7 +888,7 @@ function PortraitCard({ profile, heightClass = 'h-[440px] sm:h-[470px]' }) {
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center pt-6 pb-20 px-6">
             <div className="w-24 h-24 rounded-full border border-[#D7BD91]/40 flex items-center justify-center bg-[#161822]/60 shadow-inner">
-              <span className="text-2xl font-semibold tracking-[0.14em] text-[#D7BD91]">OFB</span>
+              <span className="text-2xl font-semibold tracking-[0.14em] text-[#D7BD91]">{profile.monogram || 'OFB'}</span>
             </div>
             <div className="mt-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#A7A9B4]">
               {profile.fullName}
@@ -786,19 +902,19 @@ function PortraitCard({ profile, heightClass = 'h-[440px] sm:h-[470px]' }) {
             {profile.primaryTitle}
           </div>
           <div className="text-xl font-bold text-white mt-1 tracking-tight">{profile.fullName}</div>
-          <div className="text-xs text-[#A7A9B4] mt-1">DXN Distributor • Team Leader • Business Mentor</div>
+          <div className="text-xs text-[#A7A9B4] mt-1">{profile.portraitSubtitle}</div>
         </div>
       </div>
     </LuxuryFrame>
   );
 }
 
-function SponsorCodePanel({ code = SPONSOR_CODE, registrationUrl = OFFICIAL_REG_URL, onCopy }) {
+function SponsorCodePanel({ code = SPONSOR_CODE, registrationUrl = OFFICIAL_REG_URL, onCopy, texts = DEFAULT_SITE.texts }) {
   return (
     <LuxuryFrame innerClassName="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D7BD91]">
-          Official DXN Sponsor Code
+          {texts.sponsorLabel}
         </div>
         <div className="mt-1.5 flex items-center gap-3">
           <span className="font-mono text-2xl font-bold tracking-wider text-white">{code}</span>
@@ -807,11 +923,11 @@ function SponsorCodePanel({ code = SPONSOR_CODE, registrationUrl = OFFICIAL_REG_
             onClick={() => onCopy(code)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#7654D8]/20 text-[#9278F0] hover:bg-[#7654D8]/35 border border-[#7654D8]/30 transition"
           >
-            <Copy className="w-3.5 h-3.5" /> কপি করুন
+            <Copy className="w-3.5 h-3.5" /> {texts.sponsorCopy}
           </button>
         </div>
         <p className="text-xs mt-2 text-[#A7A9B4]">
-          অফিশিয়াল রেজিস্ট্রেশন লিংকে এই স্পন্সর কোডটি স্বয়ংক্রিয়ভাবে সংযুক্ত রয়েছে।
+          {texts.sponsorNote}
         </p>
       </div>
       <a
@@ -821,13 +937,13 @@ function SponsorCodePanel({ code = SPONSOR_CODE, registrationUrl = OFFICIAL_REG_
         className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#7c56e8] hover:bg-[#8d6bf0] text-white font-semibold text-sm transition shrink-0"
         style={{ boxShadow: '0 8px 28px rgba(124, 86, 232, 0.42)' }}
       >
-        DXN Registration <ArrowUpRight className="w-4 h-4" />
+        {texts.sponsorCta} <ArrowUpRight className="w-4 h-4" />
       </a>
     </LuxuryFrame>
   );
 }
 
-function Navbar({ route, navigate, profile, scrollToContact }) {
+function Navbar({ route, navigate, profile, scrollToContact, texts = DEFAULT_SITE.texts }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -838,10 +954,10 @@ function Navbar({ route, navigate, profile, scrollToContact }) {
   }, []);
 
   const navItems = [
-    { id: '/', label: 'হোম', en: 'Home' },
-    { id: '/about', label: 'পরিচিতি ও নেতৃত্ব', en: 'About' },
-    { id: '/dxn-guide', label: 'DXN গাইড', en: 'DXN Guide' },
-    { id: '/meeting', label: 'মিটিং', en: 'Meeting' }
+    { id: '/', label: texts.navHome, en: 'Home' },
+    { id: '/about', label: texts.navAbout, en: 'About' },
+    { id: '/dxn-guide', label: texts.navGuide, en: 'DXN Guide' },
+    { id: '/meeting', label: texts.navMeeting, en: 'Meeting' }
   ];
 
   return (
@@ -885,7 +1001,7 @@ function Navbar({ route, navigate, profile, scrollToContact }) {
             onClick={scrollToContact}
             className="px-4 py-2 rounded-xl text-sm font-medium text-[#A7A9B4] hover:text-white hover:bg-white/[0.04] transition"
           >
-            যোগাযোগ
+            {texts.navContact}
           </button>
         </nav>
 
@@ -895,7 +1011,7 @@ function Navbar({ route, navigate, profile, scrollToContact }) {
             onClick={() => navigate('/meeting')}
             className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#101117] bg-white hover:bg-[#F0F0F2] transition"
           >
-            Book a Meeting
+            {texts.navBookMeeting}
           </button>
           <a
             href={profile.whatsappUrl}
@@ -903,7 +1019,7 @@ function Navbar({ route, navigate, profile, scrollToContact }) {
             rel="noopener noreferrer"
             className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#D7BD91] border border-[#D7BD91]/35 hover:bg-[#D7BD91]/10 transition"
           >
-            WhatsApp
+            {texts.navWhatsapp}
           </a>
           <a
             href={profile.registrationUrl}
@@ -912,7 +1028,7 @@ function Navbar({ route, navigate, profile, scrollToContact }) {
             className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#7c56e8] hover:bg-[#8d6bf0] transition"
             style={{ boxShadow: '0 4px 18px rgba(124, 86, 232, 0.38)' }}
           >
-            DXN Registration
+            {texts.navRegistration}
           </a>
           <button
             type="button"
@@ -954,7 +1070,7 @@ function Navbar({ route, navigate, profile, scrollToContact }) {
             onClick={() => { scrollToContact(); setMobileOpen(false); }}
             className="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-[#A7A9B4] hover:bg-white/5"
           >
-            যোগাযোগ (Contact)
+            {texts.navContact} (Contact)
           </button>
           <div className="pt-3 grid grid-cols-1 gap-2 border-t border-white/10">
             <a
@@ -963,7 +1079,7 @@ function Navbar({ route, navigate, profile, scrollToContact }) {
               rel="noopener noreferrer"
               className="w-full py-3 rounded-xl bg-[#7c56e8] text-white text-center text-sm font-semibold"
             >
-              DXN-এ রেজিস্ট্রেশন করুন ↗
+              {texts.heroCtaRegister} ↗
             </a>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -971,7 +1087,7 @@ function Navbar({ route, navigate, profile, scrollToContact }) {
                 onClick={() => { navigate('/meeting'); setMobileOpen(false); }}
                 className="py-2.5 rounded-xl bg-white text-[#101117] text-xs font-semibold"
               >
-                মিটিং বুক করুন
+                {texts.heroCtaMeeting}
               </button>
               <a
                 href={profile.whatsappUrl}
@@ -1036,7 +1152,7 @@ function FloatingActionDock({ profile, navigate }) {
   );
 }
 
-function Footer({ profile, navigate, openPolicy }) {
+function Footer({ profile, navigate, openPolicy, texts = DEFAULT_SITE.texts }) {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-[#0e0f15] text-[#F0F0F2] border-t border-white/[0.08] pt-16 pb-24 md:pb-12">
@@ -1048,7 +1164,7 @@ function Footer({ profile, navigate, openPolicy }) {
               <div className="text-xs font-semibold tracking-[0.24em] text-[#D7BD91] uppercase mt-1">{profile.primaryTitle} • {profile.location}</div>
             </div>
             <p className="text-sm text-[#A7A9B4] leading-[1.8] max-w-xl">
-              “নেতৃত্বের পরিচয় কথায় নয়, মানুষের সঙ্গে কাজের মাধ্যমে। জ্ঞান, সহযোগিতা এবং দায়িত্বশীলতার সঙ্গে এগিয়ে চলার একটি যাত্রা।”
+              {texts.footerQuote}
             </p>
             <div className="flex flex-wrap gap-2.5 pt-2">
               <a href={profile.whatsappUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium text-[#D7BD91] transition">WhatsApp</a>
@@ -1058,7 +1174,7 @@ function Footer({ profile, navigate, openPolicy }) {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D7BD91] mb-4">Navigation</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D7BD91] mb-4">{texts.footerNavHeading}</h4>
             <ul className="space-y-2.5 text-sm text-[#A7A9B4]">
               <li><button type="button" onClick={() => navigate('/')} className="hover:text-white transition">হোম (Home)</button></li>
               <li><button type="button" onClick={() => navigate('/about')} className="hover:text-white transition">পরিচিতি ও নেতৃত্ব (About)</button></li>
@@ -1073,17 +1189,17 @@ function Footer({ profile, navigate, openPolicy }) {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D7BD91] mb-4">Direct Contact</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D7BD91] mb-4">{texts.footerContactHeading}</h4>
             <ul className="space-y-2.5 text-sm text-[#A7A9B4]">
               <li className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#D7BD91]" /> <a href={profile.phoneHref} className="hover:text-white">{profile.phone}</a></li>
-              <li className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#D7BD91]" /> {profile.location} (Asia/Dhaka)</li>
+              <li className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#D7BD91]" /> {profile.address || profile.location} (Asia/Dhaka)</li>
               <li className="flex items-center gap-2"><Shield className="w-4 h-4 text-[#D7BD91]" /> Sponsor Code: <span className="font-mono text-white">{profile.sponsorCode}</span></li>
             </ul>
           </div>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A7A9B4]">
-          <div>© {year} {profile.fullName}. Independent DXN Distributor & Ambassador Platform.</div>
+          <div>© {year} {profile.fullName}. {texts.footerCopyright}</div>
           <div className="flex items-center gap-5">
             <button type="button" onClick={() => openPolicy('privacy')} className="hover:text-white transition">Privacy Policy</button>
             <button type="button" onClick={() => openPolicy('terms')} className="hover:text-white transition">Terms & Disclaimer</button>
@@ -1097,32 +1213,22 @@ function Footer({ profile, navigate, openPolicy }) {
   );
 }
 
-function PolicyModal({ type, onClose }) {
+function PolicyModal({ type, onClose, texts = DEFAULT_SITE.texts }) {
   if (!type) return null;
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
       <LuxuryFrame className="max-w-2xl w-full" innerClassName="p-6 sm:p-8 max-h-[82vh] overflow-y-auto text-[#F0F0F2]">
         <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
           <h3 className="text-xl font-bold text-white">
-            {type === 'privacy' ? 'Privacy Policy (গোপনীয়তা নীতিমালা)' : 'Terms of Use & Ethical Disclaimer'}
+            {type === 'privacy' ? texts.privacyTitle : texts.termsTitle}
           </h3>
           <button type="button" onClick={onClose} className="p-2 rounded-xl hover:bg-white/10 text-[#A7A9B4]">
             <X className="w-5 h-5" />
           </button>
         </div>
-        {type === 'privacy' ? (
-          <div className="space-y-4 text-sm text-[#A7A9B4] leading-[1.8]">
-            <p>এই ওয়েবসাইটটি ওমর ফারুক ভূঁইয়ার ব্যক্তিগত ব্র্যান্ডিং ও তথ্যভিত্তিক প্ল্যাটফর্ম। মিটিং বুকিং বা যোগাযোগ ফর্মের মাধ্যমে আপনি যে নাম, ফোন নম্বর, ইমেইল বা বার্তা প্রদান করেন, তা শুধুমাত্র আপনার অনুরোধের উত্তর দেওয়া এবং মিটিং সমন্বয়ের জন্য ব্যবহৃত হয়।</p>
-            <p>আমরা কখনোই আপনার DXN অ্যাকাউন্টের পাসওয়ার্ড, ব্যাংক তথ্য বা অপ্রয়োজনীয় সংবেদনশীল তথ্য সংগ্রহ করি না। আপনার তথ্য কোনো তৃতীয় পক্ষের কাছে বিক্রয় করা হয় না।</p>
-            <p>অফিশিয়াল DXN ডিস্ট্রিবিউটর রেজিস্ট্রেশন সরাসরি DXN-এর অফিশিয়াল পোর্টাল (eworld.dxn2u.com)-এ সম্পন্ন হয় এবং সেখানে DXN-এর নিজস্ব গোপনীয়তা নীতিমালা প্রযোজ্য।</p>
-          </div>
-        ) : (
-          <div className="space-y-4 text-sm text-[#A7A9B4] leading-[1.8]">
-            <p><strong className="text-white">Independent Distributor Notice:</strong> এটি ওমর ফারুক ভূঁইয়ার ব্যক্তিগত ও স্বাধীন ডিস্ট্রিবিউটর প্ল্যাটফর্ম; এটি DXN Holdings Bhd-এর কর্পোরেট ওয়েবসাইট নয়।</p>
-            <p><strong className="text-white">No Income Guarantee:</strong> এই ওয়েবসাইটে কোনো নিশ্চিত আয়, নির্দিষ্ট পদোন্নতি বা আর্থিক স্বাধীনতার প্রতিশ্রুতি দেওয়া হয় না। যেকোনো ব্যবসায়িক ফলাফল ব্যক্তির নিজস্ব প্রচেষ্টা, দক্ষতা এবং সময় দেওয়ার ওপর নির্ভরশীল।</p>
-            <p><strong className="text-white">Medical Disclaimer:</strong> গ্যানোডার্মা বা DXN-এর কোনো পণ্য কোনো রোগ নিরাময়, চিকিৎসা বা প্রতিরোধের ওষুধ নয়। স্বাস্থ্যগত যেকোনো বিষয়ে নিবন্ধিত চিকিৎসকের পরামর্শ নিন।</p>
-          </div>
-        )}
+        {(type === 'privacy' ? texts.privacyBody : texts.termsBody).split(/\n\n+/).map((para, i) => (
+          <p key={i} className="text-sm text-[#A7A9B4] leading-[1.8] mb-4">{para}</p>
+        ))}
       </LuxuryFrame>
     </div>
   );
@@ -1131,7 +1237,8 @@ function PolicyModal({ type, onClose }) {
 // ============================================================================
 // 6. PAGE 01: HOME — 100% DARK MIDNIGHT GRAPHITE LUXURY (EXACT SCREENSHOT_20)
 // ============================================================================
-function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, contactRef }) {
+function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, contactRef, site = DEFAULT_SITE }) {
+  const t = site.texts;
   const [capFilter, setCapFilter] = useState('All');
   const [form, setForm] = useState({ name: '', phone: '', email: '', topic: 'DXN পরিচিতি', message: '' });
   const [sending, setSending] = useState(false);
@@ -1176,6 +1283,15 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
               <p className="text-base sm:text-[17px] text-[#A7A9B4] leading-[1.8] max-w-2xl">
                 {profile.heroSubheadingBn}
               </p>
+              {(site.heroBadges || []).length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {site.heroBadges.map((b, i) => (
+                    <span key={b.id || i} className="px-3 py-1.5 rounded-full bg-[#161822] border border-[#D7BD91]/30 text-xs text-[#D7BD91] font-medium">
+                      {b.value ? <strong className="text-white mr-1">{b.value}</strong> : null}{b.label}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               {/* Signature 3-Button Row + Subtle Link */}
               <div className="pt-2 space-y-4">
@@ -1187,14 +1303,14 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#7c56e8] hover:bg-[#8d6bf0] text-white font-semibold text-sm transition"
                     style={{ boxShadow: '0 8px 28px rgba(124, 86, 232, 0.42)' }}
                   >
-                    DXN-এ রেজিস্ট্রেশন করুন <ArrowUpRight className="w-4 h-4" />
+                    {t.heroCtaRegister} <ArrowUpRight className="w-4 h-4" />
                   </a>
                   <button
                     type="button"
                     onClick={() => navigate('/meeting')}
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#101117] hover:bg-[#F0F0F2] font-semibold text-sm transition"
                   >
-                    <Calendar className="w-4 h-4 text-[#7c56e8]" /> একটি মিটিং বুক করুন
+                    <Calendar className="w-4 h-4 text-[#7c56e8]" /> {t.heroCtaMeeting}
                   </button>
                   <a
                     href={profile.whatsappUrl}
@@ -1202,7 +1318,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#161822]/60 hover:bg-[#D7BD91]/10 border border-[#D7BD91]/35 text-[#D7BD91] font-medium text-sm transition"
                   >
-                    <MessageCircle className="w-4 h-4" /> WhatsApp-এ কথা বলুন
+                    <MessageCircle className="w-4 h-4" /> {t.heroCtaWhatsapp}
                   </a>
                 </div>
                 <div>
@@ -1211,7 +1327,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                     onClick={() => navigate('/about')}
                     className="inline-flex items-center gap-2 text-sm font-medium text-[#C5C7D2] hover:text-white transition"
                   >
-                    আমার সম্পর্কে জানুন <ArrowRight className="w-4 h-4" />
+                    {t.heroCtaAbout} <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -1231,7 +1347,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
           <LuxuryFrame innerClassName="p-8 sm:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5 space-y-4">
-                <EyebrowPill>PERSONAL BRAND</EyebrowPill>
+                <EyebrowPill>{t.introEyebrow}</EyebrowPill>
                 <h2 className="text-2xl sm:text-4xl font-bold leading-[1.3] text-white">
                   {profile.introHeadlineBn}
                 </h2>
@@ -1247,14 +1363,14 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                     onClick={() => navigate('/about')}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#101117] hover:bg-[#F0F0F2] text-sm font-semibold transition"
                   >
-                    Leadership Philosophy দেখুন <ArrowRight className="w-4 h-4 text-[#7c56e8]" />
+                    {t.introCta1} <ArrowRight className="w-4 h-4 text-[#7c56e8]" />
                   </button>
                   <button
                     type="button"
                     onClick={() => navigate('/dxn-guide')}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1b1d28] border border-[#D7BD91]/30 text-[#D7BD91] hover:bg-[#D7BD91]/10 text-sm font-semibold transition"
                   >
-                    DXN সম্পর্কে জানুন
+                    {t.introCta2}
                   </button>
                 </div>
               </div>
@@ -1267,12 +1383,12 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
       <section className="py-20 sm:py-24 border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12 space-y-3">
-            <EyebrowPill>PROFESSIONAL ROLES</EyebrowPill>
-            <h2 className="text-2xl sm:text-4xl font-bold text-white">পেশাদার পরিচয় ও কাজের ক্ষেত্র</h2>
+            <EyebrowPill>{t.rolesEyebrow}</EyebrowPill>
+            <h2 className="text-2xl sm:text-4xl font-bold text-white">{t.rolesHeading}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PROFESSIONAL_IDENTITIES.map((item) => {
-              const Icon = item.icon;
+            {site.identities.map((item) => {
+              const Icon = iconByName(item.iconName);
               return (
                 <LuxuryFrame key={item.id} tilt innerClassName="p-7 flex flex-col justify-between">
                   <div>
@@ -1295,8 +1411,8 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="space-y-3">
-              <EyebrowPill>LEADERSHIP EXPERTISE • 24 CAPABILITIES</EyebrowPill>
-              <h2 className="text-2xl sm:text-4xl font-bold text-white">নেতৃত্ব, মেন্টরশিপ ও ব্যবসায়িক দক্ষতা</h2>
+              <EyebrowPill>{t.capsEyebrow}</EyebrowPill>
+              <h2 className="text-2xl sm:text-4xl font-bold text-white">{t.capsHeading}</h2>
             </div>
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
@@ -1344,15 +1460,15 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
       <section className="py-20 sm:py-24 border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12 space-y-3">
-            <EyebrowPill>TRUST & MENTORSHIP</EyebrowPill>
-            <h2 className="text-2xl sm:text-4xl font-bold text-white">কেন ওমর ফারুক ভূঁইয়ার সঙ্গে যুক্ত হবেন?</h2>
+            <EyebrowPill>{t.whyEyebrow}</EyebrowPill>
+            <h2 className="text-2xl sm:text-4xl font-bold text-white">{t.whyHeading}</h2>
             <p className="text-sm sm:text-base text-[#A7A9B4] leading-relaxed">
               একজন নতুন সদস্য বা আগ্রহী ব্যক্তি হিসেবে আপনি বাস্তবসম্মতভাবে যে সহায়তাগুলো প্রত্যাশা করতে পারেন:
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {WHY_CONNECT_CARDS.map((card, i) => {
-              const Icon = card.icon;
+            {site.whyConnect.map((card, i) => {
+              const Icon = iconByName(card.iconName);
               return (
                 <LuxuryFrame key={i} tilt innerClassName="p-7">
                   <div className="w-11 h-11 rounded-xl bg-[#7c56e8]/15 border border-[#7c56e8]/30 text-[#9278F0] flex items-center justify-center mb-4">
@@ -1374,9 +1490,9 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
           <LuxuryFrame innerClassName="p-8 sm:p-12 relative overflow-hidden">
             <Network3DCanvas className="absolute inset-0 opacity-40" />
             <div className="relative z-10 max-w-3xl space-y-5">
-              <EyebrowPill>DXN KNOWLEDGE RESOURCE</EyebrowPill>
+              <EyebrowPill>{t.guideEyebrow}</EyebrowPill>
               <h2 className="text-2xl sm:text-4xl font-bold leading-[1.3] text-white">
-                DXN কী? কোম্পানির পরিচিতি, পণ্য, ডিস্ট্রিবিউটরশিপ এবং ব্যবসায়িক কাঠামো সম্পর্কে বিস্তারিত গাইড
+                {t.guideHeading}
               </h2>
               <p className="text-sm sm:text-base text-[#C5C7D2] leading-[1.85]">
                 ১৯৯৩ সালে মালয়েশিয়ায় প্রতিষ্ঠিত DXN-এর ইতিহাস, গ্যানোডার্মা (Ganoderma lucidum) সম্পর্কে সঠিক ও বিজ্ঞানসম্মত ধারণা, পণ্যের ক্যাটাগরি, নৈতিক ডাইরেক্ট সেলিং এবং ২০টি গুরুত্বপূর্ণ প্রশ্নোত্তর নিয়ে সাজানো আমাদের পূর্ণাঙ্গ বাংলা গাইডটি পড়ুন।
@@ -1388,7 +1504,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#7c56e8] hover:bg-[#8d6bf0] text-white font-semibold text-sm transition"
                   style={{ boxShadow: '0 8px 28px rgba(124, 86, 232, 0.42)' }}
                 >
-                  DXN সম্পর্কে বিস্তারিত জানুন <ArrowRight className="w-4 h-4" />
+                  {t.guideCta} <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -1400,7 +1516,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
       <section className="py-20 sm:py-24 border-b border-white/[0.06]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <LuxuryFrame innerClassName="p-8 sm:p-14 text-center space-y-6 bg-[radial-gradient(circle_at_top,rgba(124,86,232,0.16),transparent_60%)]">
-            <EyebrowPill>ONE-ON-ONE CONSULTATION</EyebrowPill>
+            <EyebrowPill>{t.consultEyebrow}</EyebrowPill>
             <h2 className="text-2xl sm:text-4xl font-bold leading-[1.3] text-white">
               আপনার প্রশ্ন, পরিকল্পনা কিংবা DXN সম্পর্কে জানার জন্য সরাসরি কথা বলুন।
             </h2>
@@ -1413,7 +1529,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                 onClick={() => navigate('/meeting')}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#101117] font-semibold text-sm hover:bg-[#F0F0F2] transition"
               >
-                <Calendar className="w-4 h-4 text-[#7c56e8]" /> Book a Personal Meeting
+                <Calendar className="w-4 h-4 text-[#7c56e8]" /> {t.consultCta1}
               </button>
               <a
                 href={profile.whatsappUrl}
@@ -1422,7 +1538,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#7c56e8] text-white font-semibold text-sm hover:bg-[#8d6bf0] transition"
                 style={{ boxShadow: '0 8px 28px rgba(124, 86, 232, 0.42)' }}
               >
-                <MessageCircle className="w-4 h-4" /> WhatsApp Consultation
+                <MessageCircle className="w-4 h-4" /> {t.consultCta2}
               </a>
               <a
                 href={profile.messengerUrl}
@@ -1430,7 +1546,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#161822] border border-[#D7BD91]/35 text-[#D7BD91] font-semibold text-sm hover:bg-[#D7BD91]/10 transition"
               >
-                <MessageSquare className="w-4 h-4" /> Messenger
+                <MessageSquare className="w-4 h-4" /> {t.consultCta3}
               </a>
             </div>
           </LuxuryFrame>
@@ -1442,8 +1558,8 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <LuxuryFrame innerClassName="p-8 sm:p-12 space-y-7">
             <div className="space-y-3">
-              <EyebrowPill>OFFICIAL DXN REGISTRATION</EyebrowPill>
-              <h2 className="text-2xl sm:text-4xl font-bold text-white">আপনার DXN যাত্রার প্রথম ধাপ শুরু করুন।</h2>
+              <EyebrowPill>{t.regEyebrow}</EyebrowPill>
+              <h2 className="text-2xl sm:text-4xl font-bold text-white">{t.regHeading}</h2>
               <p className="text-sm sm:text-base text-[#A7A9B4] leading-[1.85]">
                 ডিস্ট্রিবিউটর রেজিস্ট্রেশনের মাধ্যমে আপনি DXN-এর অফিশিয়াল eWorld সিস্টেমে যুক্ত হতে পারবেন। সঠিক স্পন্সর কোড ব্যবহার করলে রেজিস্ট্রেশনের পর পণ্য পরিচিতি, ব্যবহারবিধি এবং টিম গাইডলাইনের ক্ষেত্রে নিয়মিত সহায়তা পাওয়া সহজ হয়।
               </p>
@@ -1451,7 +1567,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
 
             {/* 6-Step Horizontal Conversion Journey Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-              {CONVERSION_STEPS.map((s) => (
+              {site.conversionSteps.map((s) => (
                 <div key={s.num} className="rounded-xl bg-[#0e0f15] border border-white/[0.08] p-3 text-center">
                   <div className="font-mono text-[11px] text-[#D7BD91] font-bold">{s.num}</div>
                   <div className="text-xs font-medium text-[#C5C7D2] mt-1">{s.label}</div>
@@ -1459,7 +1575,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
               ))}
             </div>
 
-            <SponsorCodePanel code={profile.sponsorCode} registrationUrl={profile.registrationUrl} onCopy={onCopy} />
+            <SponsorCodePanel code={profile.sponsorCode} registrationUrl={profile.registrationUrl} onCopy={onCopy} texts={t} />
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <a
@@ -1469,7 +1585,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                 className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#7c56e8] hover:bg-[#8d6bf0] text-white font-semibold text-sm transition"
                 style={{ boxShadow: '0 8px 28px rgba(124, 86, 232, 0.42)' }}
               >
-                DXN Distributor Registration শুরু করুন <ArrowUpRight className="w-4 h-4" />
+                {t.regCta1} <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
                 href={profile.whatsappUrl}
@@ -1490,8 +1606,8 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
-                <EyebrowPill>DIRECT COMMUNICATION</EyebrowPill>
-                <h2 className="text-2xl sm:text-4xl font-bold text-white">সরাসরি যোগাযোগ করুন</h2>
+                <EyebrowPill>{t.contactEyebrow}</EyebrowPill>
+                <h2 className="text-2xl sm:text-4xl font-bold text-white">{t.contactHeading}</h2>
                 <p className="text-sm text-[#A7A9B4] leading-[1.8]">
                   যেকোনো প্রশ্ন, পণ্য তথ্য বা টিম গাইডলাইনের জন্য নিচের ফর্মে বার্তা পাঠান অথবা সরাসরি কল ও WhatsApp-এ যোগাযোগ করুন।
                 </p>
@@ -1508,14 +1624,14 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                   <MessageCircle className="w-5 h-5 text-[#D7BD91]" />
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-[#A7A9B4]">WhatsApp</div>
-                    <div className="font-semibold text-sm text-white">wa.me/8801622635997</div>
+                    <div className="font-semibold text-sm text-white">{(profile.whatsappUrl || '').replace('https://', '')}</div>
                   </div>
                 </a>
                 <a href={profile.facebookUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3.5 p-4 rounded-2xl bg-[#161822] border border-white/[0.08] hover:border-[#D7BD91]/40 transition">
                   <Globe className="w-5 h-5 text-[#D7BD91]" />
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-[#A7A9B4]">Facebook Profile</div>
-                    <div className="font-semibold text-sm text-white">facebook.com/omar.faruk.bhuiyan</div>
+                    <div className="font-semibold text-sm text-white">{(profile.facebookUrl || '').replace('https://www.', '').replace('https://', '')}</div>
                   </div>
                 </a>
               </div>
@@ -1566,11 +1682,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                         onChange={(e) => setForm({ ...form, topic: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-[#0e0f15] border border-white/10 text-white text-sm focus:outline-none focus:border-[#7c56e8]"
                       >
-                        <option>DXN পরিচিতি</option>
-                        <option>পণ্য সম্পর্কে তথ্য</option>
-                        <option>রেজিস্ট্রেশন সহায়তা</option>
-                        <option>টিম গাইডলাইন</option>
-                        <option>সাধারণ জিজ্ঞাসা</option>
+                        {(site.contactTopics || []).map((tp) => <option key={tp}>{tp}</option>)}
                       </select>
                     </div>
                   </div>
@@ -1591,7 +1703,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                     className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#7c56e8] hover:bg-[#8d6bf0] disabled:opacity-60 text-white font-semibold text-sm transition w-full sm:w-auto"
                     style={{ boxShadow: '0 8px 28px rgba(124, 86, 232, 0.42)' }}
                   >
-                    <Send className="w-4 h-4" /> {sending ? 'পাঠানো হচ্ছে...' : 'বার্তা পাঠান'}
+                    <Send className="w-4 h-4" /> {sending ? 'পাঠানো হচ্ছে...' : t.contactSubmit}
                   </button>
                 </form>
               </LuxuryFrame>
@@ -1606,13 +1718,14 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
 // ============================================================================
 // 7. PAGE 02: ABOUT & LEADERSHIP (100% DARK MIDNIGHT GRAPHITE)
 // ============================================================================
-function AboutPage({ profile, capabilities, navigate }) {
+function AboutPage({ profile, capabilities, navigate, site = DEFAULT_SITE }) {
+  const t = site.texts;
   const [selectedCat, setSelectedCat] = useState('All');
   const [openFaq, setOpenFaq] = useState(0);
 
-  const categories = ['All', 'Leadership', 'Business Development', 'Communication', 'Team Management', 'Mentorship', 'Customer Relations', 'Product Education', 'Personal Development'];
+  const categories = useMemo<string[]>(() => (['All', ...Array.from(new Set(capabilities.map((c) => c.category as string)))] as string[]), [capabilities]);
   const filteredCaps = selectedCat === 'All' ? capabilities : capabilities.filter((c) => c.category === selectedCat);
-  const aboutFaqs = GUIDE_FAQS.slice(0, 10);
+  const aboutFaqs = (site.faqs || []).slice(0, 10);
 
   return (
     <div className="pt-20 bg-[#0e0f15] text-white">
@@ -1621,8 +1734,8 @@ function AboutPage({ profile, capabilities, navigate }) {
         <Network3DCanvas className="absolute inset-0 opacity-35" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <EyebrowPill>ABOUT & LEADERSHIP</EyebrowPill>
-            <h1 className="text-3xl sm:text-5xl font-extrabold leading-[1.24]">একটি পরিচয় নয়, একটি দৃষ্টিভঙ্গি।</h1>
+            <EyebrowPill>{t.aboutEyebrow}</EyebrowPill>
+            <h1 className="text-3xl sm:text-5xl font-extrabold leading-[1.24]">{t.aboutHeading}</h1>
             <p className="text-base text-[#C5C7D2] leading-[1.85]">{profile.bioBn}</p>
             <p className="text-sm text-[#A7A9B4] leading-[1.85]">
               একজন টিম লিডার ও মেন্টর হিসেবে আমার মূল মনোযোগ থাকে নতুন সদস্যদের সঠিক তথ্য দেওয়া, পণ্য সম্পর্কে সচেতনতা তৈরি করা এবং ধাপে ধাপে যোগাযোগ ও সম্পর্ক উন্নয়নের দক্ষতা গড়ে তোলা।
@@ -1633,7 +1746,7 @@ function AboutPage({ profile, capabilities, navigate }) {
                 onClick={() => navigate('/meeting')}
                 className="px-6 py-3.5 rounded-xl bg-white text-[#101117] hover:bg-[#F0F0F2] text-sm font-semibold transition inline-flex items-center gap-2"
               >
-                <Calendar className="w-4 h-4 text-[#7c56e8]" /> একটি মিটিং বুক করুন
+                <Calendar className="w-4 h-4 text-[#7c56e8]" /> {t.heroCtaMeeting}
               </button>
               <a
                 href={profile.whatsappUrl}
@@ -1641,7 +1754,7 @@ function AboutPage({ profile, capabilities, navigate }) {
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 rounded-xl bg-[#161822] border border-[#D7BD91]/35 text-[#D7BD91] hover:bg-[#D7BD91]/10 text-sm font-semibold transition"
               >
-                WhatsApp-এ কথা বলুন
+                {t.heroCtaWhatsapp}
               </a>
             </div>
           </div>
@@ -1655,13 +1768,13 @@ function AboutPage({ profile, capabilities, navigate }) {
       <section className="py-20 sm:py-24 border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12 space-y-3">
-            <EyebrowPill>LEADERSHIP PHILOSOPHY</EyebrowPill>
+            <EyebrowPill>{t.philosophyEyebrow}</EyebrowPill>
             <h2 className="text-2xl sm:text-4xl font-bold leading-[1.3]">
               “নেতৃত্ব মানে শুধু নির্দেশনা দেওয়া নয়, বরং অন্যদের শেখার ও এগিয়ে যাওয়ার পরিবেশ তৈরি করা।”
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {LEADERSHIP_PHILOSOPHY.map((item) => (
+            {site.philosophy.map((item) => (
               <LuxuryFrame key={item.num} tilt innerClassName="p-6">
                 <div className="font-mono text-xs font-bold text-[#D7BD91] bg-[#0e0f15] border border-[#D7BD91]/30 inline-block px-2.5 py-1 rounded-lg mb-4">
                   {item.num}
@@ -1680,8 +1793,8 @@ function AboutPage({ profile, capabilities, navigate }) {
         <Network3DCanvas className="absolute inset-0 opacity-25" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8 space-y-3">
-            <EyebrowPill>24 CORE CAPABILITIES</EyebrowPill>
-            <h2 className="text-2xl sm:text-4xl font-bold">ক্যাটাগরি অনুযায়ী নেতৃত্ব ও দক্ষতা</h2>
+            <EyebrowPill>{t.aboutCapsEyebrow}</EyebrowPill>
+            <h2 className="text-2xl sm:text-4xl font-bold">{t.aboutCapsHeading}</h2>
           </div>
           <div className="flex flex-wrap gap-2 mb-8">
             {categories.map((cat) => (
@@ -1714,14 +1827,14 @@ function AboutPage({ profile, capabilities, navigate }) {
       <section className="py-20 sm:py-24 border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12 space-y-3">
-            <EyebrowPill>8-STEP GUIDANCE FRAMEWORK</EyebrowPill>
-            <h2 className="text-2xl sm:text-4xl font-bold">টিম ডেভেলপমেন্ট ও শেখার ধাপসমূহ</h2>
+            <EyebrowPill>{t.methodEyebrow}</EyebrowPill>
+            <h2 className="text-2xl sm:text-4xl font-bold">{t.methodHeading}</h2>
             <p className="text-sm text-[#A7A9B4]">
               নোট: এগুলো নতুন সদস্যদের শেখার ও গাইডলাইনের একটি কাঠামোবদ্ধ ধাপ; এটি কোনো নিশ্চিত ব্যবসায়িক ফলাফল বা আয়ের প্রতিশ্রুতি নয়।
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {TEAM_METHODOLOGY.map((m) => (
+            {site.methodology.map((m) => (
               <LuxuryFrame key={m.step} tilt innerClassName="p-6">
                 <div className="text-2xl font-bold font-mono text-[#D7BD91]/40">{m.step}</div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#9278F0] mt-1">{m.en}</div>
@@ -1737,8 +1850,8 @@ function AboutPage({ profile, capabilities, navigate }) {
       <section className="py-20 border-b border-white/[0.06]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10 space-y-3">
-            <EyebrowPill>FREQUENTLY ASKED QUESTIONS</EyebrowPill>
-            <h2 className="text-2xl sm:text-4xl font-bold">সাধারণ প্রশ্নোত্তর</h2>
+            <EyebrowPill>{t.faqEyebrow}</EyebrowPill>
+            <h2 className="text-2xl sm:text-4xl font-bold">{t.faqHeading}</h2>
           </div>
           <div className="space-y-3">
             {aboutFaqs.map((faq, idx) => (
@@ -1765,7 +1878,7 @@ function AboutPage({ profile, capabilities, navigate }) {
       {/* F. PERSONAL BRAND CTA */}
       <section className="py-20 text-center">
         <div className="max-w-4xl mx-auto px-4 space-y-6">
-          <h2 className="text-2xl sm:text-4xl font-bold">“পরিচিত হোন, প্রশ্ন করুন এবং নিজের সিদ্ধান্ত নিজে বুঝে নিন।”</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold">{t.aboutCtaHeading}</h2>
           <div className="flex flex-wrap justify-center gap-3.5">
             <button type="button" onClick={() => navigate('/meeting')} className="px-6 py-3.5 rounded-xl bg-white text-[#101117] hover:bg-[#F0F0F2] font-semibold text-sm transition">
               Schedule a Meeting
@@ -1786,7 +1899,8 @@ function AboutPage({ profile, capabilities, navigate }) {
 // ============================================================================
 // 8. PAGE 03: DXN KNOWLEDGE & BUSINESS GUIDE (100% DARK EDITORIAL)
 // ============================================================================
-function DxnGuidePage({ profile, chapters, products, navigate, onCopy }) {
+function DxnGuidePage({ profile, chapters, products, navigate, onCopy, site = DEFAULT_SITE }) {
+  const t = site.texts;
   const [progress, setProgress] = useState(0);
   const [activeCh, setActiveCh] = useState(chapters[0]?.id || 'ch1');
   const [prodFilter, setProdFilter] = useState('All');
@@ -1801,8 +1915,8 @@ function DxnGuidePage({ profile, chapters, products, navigate, onCopy }) {
     [publishedProducts, prodFilter]
   );
   const filteredFaqs = useMemo(
-    () => GUIDE_FAQS.filter((f) => f.q.toLowerCase().includes(faqQuery.toLowerCase()) || f.a.toLowerCase().includes(faqQuery.toLowerCase())),
-    [faqQuery]
+    () => (site.faqs || []).filter((f) => f.q.toLowerCase().includes(faqQuery.toLowerCase()) || f.a.toLowerCase().includes(faqQuery.toLowerCase())),
+    [faqQuery, site.faqs]
   );
 
   useEffect(() => {
@@ -1831,13 +1945,13 @@ function DxnGuidePage({ profile, chapters, products, navigate, onCopy }) {
       <section className="py-16 sm:py-20 border-b border-white/[0.06]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           <div className="flex flex-wrap items-center gap-3">
-            <EyebrowPill>DXN KNOWLEDGE & BUSINESS GUIDE</EyebrowPill>
+            <EyebrowPill>{t.guidePageEyebrow}</EyebrowPill>
             <span className="inline-flex items-center gap-1.5 text-xs text-[#A7A9B4]">
               <Clock className="w-3.5 h-3.5 text-[#D7BD91]" /> আনুমানিক পাঠ সময়: ১২–১৫ মিনিট
             </span>
           </div>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.28] text-white">
-            DXN কী? কোম্পানির পরিচিতি, পণ্য, ডিস্ট্রিবিউটরশিপ এবং ব্যবসায়িক কাঠামো সম্পর্কে বিস্তারিত গাইড
+            {t.guidePageHeading}
           </h1>
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
@@ -1926,7 +2040,9 @@ function DxnGuidePage({ profile, chapters, products, navigate, onCopy }) {
                             <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#7c56e8]/15 text-[#9278F0]">
                               {prod.category}
                             </span>
+                            {prod.imageUrl && <img src={prod.imageUrl} alt={prod.name} className="w-full h-40 object-cover rounded-xl mt-3" />}
                             <h3 className="text-base font-bold text-white mt-2.5">{prod.name}</h3>
+                            {prod.price && <div className="text-sm font-bold text-[#D7BD91] mt-1">{prod.price}</div>}
                             <p className="text-xs text-[#A7A9B4] leading-[1.75] mt-2">{prod.description}</p>
                             {prod.ingredients && (
                               <p className="text-[11px] text-[#C5C7D2] mt-2"><strong className="text-[#D7BD91]">উপাদান:</strong> {prod.ingredients}</p>
@@ -1952,7 +2068,7 @@ function DxnGuidePage({ profile, chapters, products, navigate, onCopy }) {
                 {/* Chapter 7: Official Registration Panel */}
                 {ch.id === 'ch7' && (
                   <div className="pt-4">
-                    <SponsorCodePanel code={profile.sponsorCode} registrationUrl={profile.registrationUrl} onCopy={onCopy} />
+                    <SponsorCodePanel code={profile.sponsorCode} registrationUrl={profile.registrationUrl} onCopy={onCopy} texts={t} />
                   </div>
                 )}
 
@@ -2036,13 +2152,14 @@ function DxnGuidePage({ profile, chapters, products, navigate, onCopy }) {
 // ============================================================================
 // 9. PAGE 04: DEDICATED MEETING BOOKING SYSTEM (/meeting)
 // ============================================================================
-function MeetingPage({ profile, meetingSettings, meetings, onBookMeeting }) {
+function MeetingPage({ profile, meetingSettings, meetings, onBookMeeting, site = DEFAULT_SITE }) {
+  const t = site.texts;
   const todayStr = new Date().toISOString().split('T')[0];
   const [form, setForm] = useState({
     fullName: '',
     phone: '',
     email: '',
-    purpose: MEETING_TYPES[0].en,
+    purpose: (site.meetingTypes || MEETING_TYPES)[0].en,
     mode: meetingSettings.modes[0] || 'WhatsApp Call',
     date: todayStr,
     time: '',
@@ -2142,8 +2259,8 @@ function MeetingPage({ profile, meetingSettings, meetings, onBookMeeting }) {
     <div className="pt-20 bg-[#0e0f15] text-white min-h-screen pb-24">
       <section className="py-16 border-b border-white/[0.06]">
         <div className="max-w-4xl mx-auto px-4 text-center space-y-4">
-          <EyebrowPill>TIMEZONE: ASIA/DHAKA (BST, UTC+6)</EyebrowPill>
-          <h1 className="text-3xl sm:text-5xl font-extrabold">চলুন সরাসরি কথা বলি</h1>
+          <EyebrowPill>{t.meetingEyebrow}</EyebrowPill>
+          <h1 className="text-3xl sm:text-5xl font-extrabold">{t.meetingHeading}</h1>
           <p className="text-sm sm:text-base text-[#A7A9B4] max-w-2xl mx-auto leading-relaxed">
             DXN, পণ্য, ডিস্ট্রিবিউটর রেজিস্ট্রেশন কিংবা টিম গাইডলাইন সম্পর্কে আপনার প্রশ্ন নিয়ে একটি ব্যক্তিগত মিটিং বুক করুন।
           </p>
@@ -2164,7 +2281,7 @@ function MeetingPage({ profile, meetingSettings, meetings, onBookMeeting }) {
                 ১. মিটিংয়ের উদ্দেশ্য নির্বাচন করুন
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                {MEETING_TYPES.map((t) => (
+                {(site.meetingTypes || MEETING_TYPES).map((t) => (
                   <button
                     key={t.id}
                     type="button"
@@ -2418,121 +2535,234 @@ function AdminLoginPage({ onAdminSuccess, navigate, showToast }) {
   );
 }
 
+const aInput = 'w-full px-3.5 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm text-white focus:outline-none focus:border-[#7c56e8]';
+const aLabel = 'block text-xs text-[#A7A9B4] mb-1';
+function AField({ label, value, onChange, placeholder = '' }) {
+  return (<div><label className={aLabel}>{label}</label><input value={value ?? ''} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={aInput} /></div>);
+}
+function AArea({ label, value, onChange, rows = 3 }) {
+  return (<div><label className={aLabel}>{label}</label><textarea rows={rows} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={aInput} /></div>);
+}
+function AImage({ label, value, onChange, media, notify }) {
+  const [pick, setPick] = useState(false);
+  const handle = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try { onChange(await compressImageFile(file)); notify && notify('ছবি compress করে বসানো হয়েছে — Save করুন'); }
+    catch (err) { notify && notify('ছবি বেশি বড়, ছোট ছবি দিন'); }
+    e.target.value = '';
+  };
+  return (
+    <div>
+      <label className={aLabel}>{label}</label>
+      <div className="flex gap-3 items-start">
+        {value ? <img src={value} alt="" className="w-16 h-16 rounded-xl object-cover border border-white/10 shrink-0" /> : <div className="w-16 h-16 rounded-xl bg-[#0e0f15] border border-white/10 shrink-0 flex items-center justify-center text-[10px] text-[#A7A9B4]">No image</div>}
+        <div className="flex-1 space-y-2">
+          <input value={value && !value.startsWith('data:') ? value : ''} placeholder="Image URL (https://...) অথবা upload করুন" onChange={(e) => onChange(e.target.value)} className={aInput} />
+          <div className="flex flex-wrap gap-2">
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D7BD91]/15 text-[#D7BD91] border border-[#D7BD91]/30 text-xs font-semibold cursor-pointer">
+              <Upload className="w-3.5 h-3.5" /> Upload (auto-compress)
+              <input type="file" accept="image/*" onChange={handle} className="hidden" />
+            </label>
+            {media && media.length > 0 && (
+              <button type="button" onClick={() => setPick(!pick)} className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold">Media Library থেকে নিন</button>
+            )}
+            {value && <button type="button" onClick={() => onChange('')} className="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-300 text-xs font-semibold">Remove</button>}
+          </div>
+          {pick && media && (
+            <div className="grid grid-cols-4 gap-2">
+              {media.map((m) => (
+                <button key={m.id} type="button" onClick={() => { onChange(m.dataUrl); setPick(false); }} className="rounded-lg overflow-hidden border border-white/10 hover:border-[#D7BD91]">
+                  <img src={m.dataUrl} alt={m.name} className="w-full h-14 object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+// Generic list editor: fields = [{key,label,type:'text'|'area'|'icon'|'image'|'check'}]
+function AList({ title, items, onChange, fields, newItem, media, notify, titleKey }) {
+  const move = (i, d) => {
+    const next = [...items]; const j = i + d;
+    if (j < 0 || j >= next.length) return;
+    [next[i], next[j]] = [next[j], next[i]]; onChange(next);
+  };
+  const set = (i, key, val) => onChange(items.map((it, x) => (x === i ? { ...it, [key]: val } : it)));
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between">
+        <h4 className="text-sm font-bold">{title} ({items.length})</h4>
+        <button type="button" onClick={() => onChange([...items, { ...newItem, id: 'x_' + Date.now() }])} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#7c56e8] text-xs font-semibold"><Plus className="w-3.5 h-3.5" /> Add / যোগ করুন</button>
+      </div>
+      {items.map((it, i) => (
+        <details key={it.id || i} className="rounded-xl bg-[#0e0f15] border border-white/[0.08] p-3">
+          <summary className="cursor-pointer text-sm font-semibold flex items-center justify-between gap-2">
+            <span className="truncate">{i + 1}. {it[titleKey] || it.title || it.bn || it.name || it.q || it.label || '(untitled)'}</span>
+          </summary>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+            {fields.map((f) => (
+              <div key={f.key} className={f.type === 'area' || f.type === 'image' ? 'sm:col-span-2' : ''}>
+                {f.type === 'area' ? <AArea label={f.label} rows={f.rows || 3} value={it[f.key]} onChange={(v) => set(i, f.key, v)} />
+                  : f.type === 'image' ? <AImage label={f.label} value={it[f.key]} media={media} notify={notify} onChange={(v) => set(i, f.key, v)} />
+                  : f.type === 'icon' ? (
+                    <div><label className={aLabel}>{f.label}</label>
+                      <select value={it[f.key] || 'Sparkles'} onChange={(e) => set(i, f.key, e.target.value)} className={aInput}>
+                        {Object.keys(ICON_MAP).map((k) => <option key={k} value={k}>{k}</option>)}
+                      </select></div>
+                  ) : f.type === 'check' ? (
+                    <label className="flex items-center gap-2 text-xs text-[#A7A9B4] pt-5">
+                      <input type="checkbox" checked={it[f.key] !== false} onChange={(e) => set(i, f.key, e.target.checked)} className="w-4 h-4 accent-[#7c56e8]" /> {f.label}
+                    </label>
+                  ) : <AField label={f.label} value={it[f.key]} onChange={(v) => set(i, f.key, v)} />}
+              </div>
+            ))}
+          </div>
+          <div className="flex gap-2 mt-3">
+            <button type="button" onClick={() => move(i, -1)} className="px-2.5 py-1 rounded-lg bg-white/5 text-xs">↑ Up</button>
+            <button type="button" onClick={() => move(i, 1)} className="px-2.5 py-1 rounded-lg bg-white/5 text-xs">↓ Down</button>
+            <button type="button" onClick={() => { if (window.confirm('Delete this item? / মুছে ফেলবেন?')) onChange(items.filter((_, x) => x !== i)); }} className="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-300 text-xs inline-flex items-center gap-1"><Trash2 className="w-3 h-3" /> Delete</button>
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
+function ASaveBar({ dirty, onSave, label = 'Save / সংরক্ষণ করুন' }) {
+  return (
+    <div className="flex items-center gap-3 pt-2">
+      <button type="button" onClick={onSave} className="px-6 py-3 rounded-xl bg-[#7c56e8] hover:bg-[#8d6bf0] text-sm font-semibold">{label}</button>
+      {dirty && <span className="text-xs text-amber-300 font-semibold">● Unsaved changes / সেভ করা হয়নি</span>}
+    </div>
+  );
+}
+const TEXT_GROUPS: [string, string[]][] = [
+  ['Navigation / মেনু', ['navHome', 'navAbout', 'navGuide', 'navMeeting', 'navContact', 'navBookMeeting', 'navWhatsapp', 'navRegistration']],
+  ['Home Sections / হোম সেকশন', ['introEyebrow', 'introBody2', 'introCta1', 'introCta2', 'rolesEyebrow', 'rolesHeading', 'capsEyebrow', 'capsHeading', 'whyEyebrow', 'whyHeading', 'whySub', 'guideEyebrow', 'guideHeading', 'guideBody', 'guideCta', 'consultEyebrow', 'consultHeading', 'consultBody', 'consultCta1', 'consultCta2', 'consultCta3', 'regEyebrow', 'regHeading', 'regBody', 'regCta1', 'regCta2', 'sponsorLabel', 'sponsorCopy', 'sponsorNote', 'sponsorCta', 'contactEyebrow', 'contactHeading', 'contactBody', 'contactSubmit']],
+  ['About Page / পরিচিতি পেজ', ['aboutEyebrow', 'aboutHeading', 'aboutBody2', 'philosophyEyebrow', 'philosophyHeading', 'aboutCapsEyebrow', 'aboutCapsHeading', 'methodEyebrow', 'methodHeading', 'methodNote', 'faqEyebrow', 'faqHeading', 'aboutCtaHeading']],
+  ['DXN Guide & Meeting / গাইড ও মিটিং', ['guidePageEyebrow', 'guideReadTime', 'guidePageHeading', 'tocTitle', 'meetingEyebrow', 'meetingHeading']],
+  ['Footer & Policy / ফুটার ও নীতিমালা', ['footerQuote', 'footerNavHeading', 'footerContactHeading', 'footerCopyright', 'privacyTitle', 'privacyBody', 'termsTitle', 'termsBody']]
+];
+
 function AdminDashboardPage({
   profile, setProfileData, capabilities, saveCapabilities,
   chapters, saveChapters, products, saveProducts,
   meetings, updateMeetingStatus, meetingSettings, saveMeetingSettings,
   messages, updateMessageStatus, deleteMessage,
-  activityLogs, onLogout, navigate
+  activityLogs, onLogout, navigate,
+  site, saveSite, media, saveMedia, resetAllContent, importAllContent, exportData
 }) {
   const [tab, setTab] = useState('overview');
+  const [notice, setNotice] = useState('');
+  const notify = (m) => { setNotice(m); setTimeout(() => setNotice(''), 4000); };
   const [profileForm, setProfileForm] = useState(profile);
-  const [newProd, setNewProd] = useState({ name: '', category: 'Coffee Products', description: '', ingredients: '', usage: '', sourceUrl: 'https://www.dxn2u.com/product/', published: true });
-  const [blockedInput, setBlockedInput] = useState('');
-  const [editingChId, setEditingChId] = useState(chapters[0]?.id || 'ch1');
+  const [siteForm, setSiteForm] = useState(site);
+  const [capsForm, setCapsForm] = useState(capabilities);
+  const [chForm, setChForm] = useState(chapters);
+  const [prodForm, setProdForm] = useState(products);
+  const [meetForm, setMeetForm] = useState(meetingSettings);
   const [msgSearch, setMsgSearch] = useState('');
-
+  const [blockedInput, setBlockedInput] = useState('');
   useEffect(() => { setProfileForm(profile); }, [profile]);
-
-  const activeChapter = chapters.find((c) => c.id === editingChId) || chapters[0];
-  const filteredMessages = messages.filter(
-    (m) => m.name?.toLowerCase().includes(msgSearch.toLowerCase()) || m.message?.toLowerCase().includes(msgSearch.toLowerCase())
-  );
-
-  // Local Portrait File Upload Handler (Base64 preview & Firestore save)
-  const handlePortraitUpload = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      setProfileForm((prev) => ({ ...prev, portraitUrl: reader.result }));
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const tabs = [
-    { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-    { id: 'meetings', label: `Meetings (${meetings.filter((m) => m.status === 'Pending').length})`, icon: Calendar },
-    { id: 'messages', label: `Inquiries (${messages.filter((m) => !m.read).length})`, icon: Mail },
-    { id: 'profile', label: 'Profile, Photo & SEO', icon: User },
-    { id: 'article', label: 'DXN Article CMS', icon: FileText },
-    { id: 'products', label: 'Product CMS', icon: Package },
-    { id: 'skills', label: '24 Capabilities', icon: Layers }
-  ];
-
+  useEffect(() => { setSiteForm(site); }, [site]);
+  useEffect(() => { setCapsForm(capabilities); }, [capabilities]);
+  useEffect(() => { setChForm(chapters); }, [chapters]);
+  useEffect(() => { setProdForm(products); }, [products]);
+  useEffect(() => { setMeetForm(meetingSettings); }, [meetingSettings]);
+  const dirty = (a, b) => JSON.stringify(a) !== JSON.stringify(b);
+  const anyDirty = dirty(profileForm, profile) || dirty(siteForm, site) || dirty(capsForm, capabilities) || dirty(chForm, chapters) || dirty(prodForm, products) || dirty(meetForm, meetingSettings);
+  const setText = (k, v) => setSiteForm((p) => ({ ...p, texts: { ...p.texts, [k]: v } }));
+  const setSiteKey = (k, v) => setSiteForm((p) => ({ ...p, [k]: v }));
+  const filteredMessages = messages.filter((m) => m.name?.toLowerCase().includes(msgSearch.toLowerCase()) || m.message?.toLowerCase().includes(msgSearch.toLowerCase()));
   const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const tabs = [
+    { id: 'overview', label: 'Overview / ড্যাশবোর্ড', icon: LayoutDashboard },
+    { id: 'profile', label: 'Profile / প্রোফাইল', icon: User },
+    { id: 'hero', label: 'Hero / হিরো সেকশন', icon: Sparkles },
+    { id: 'sections', label: 'Sections & Texts / সব লেখা', icon: FileText },
+    { id: 'capabilities', label: 'Capabilities / দক্ষতা', icon: Layers },
+    { id: 'products', label: 'Products / পণ্য', icon: Package },
+    { id: 'chapters', label: 'DXN Guide / গাইড অধ্যায়', icon: BookOpen },
+    { id: 'faq', label: 'FAQ / প্রশ্নোত্তর', icon: MessageCircle },
+    { id: 'meetings', label: `Meetings / মিটিং (${meetings.filter((m) => m.status === 'Pending').length})`, icon: Calendar },
+    { id: 'messages', label: `Messages / বার্তা (${messages.filter((m) => !m.read).length})`, icon: Mail },
+    { id: 'media', label: 'Media / ছবি', icon: Upload },
+    { id: 'seo', label: 'SEO & Theme / থিম', icon: Globe },
+    { id: 'settings', label: 'Settings / সেটিংস', icon: Sliders }
+  ];
+  const exportJson = () => {
+    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'omarfaruk-website-backup.json'; a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  const importJson = async (e) => {
+    const file = e.target.files?.[0]; if (!file) return;
+    try { const data = JSON.parse(await file.text()); await importAllContent(data); notify('Import complete!'); }
+    catch (err) { notify('Import failed: invalid JSON file'); }
+    e.target.value = '';
+  };
+  const uploadMedia = async (e) => {
+    const files = Array.from(e.target.files || []) as File[];
+    const added = [];
+    for (const f of files) {
+      try { added.push({ id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: f.name, dataUrl: await compressImageFile(f), createdAt: Date.now() }); }
+      catch (err) { notify(f.name + ' বেশি বড়, বাদ দেওয়া হয়েছে'); }
+    }
+    if (added.length) await saveMedia([...added, ...media]);
+    e.target.value = '';
+  };
+  const mediaKB = Math.round(media.reduce((a, m) => a + (m.dataUrl?.length || 0) * 0.75, 0) / 1024);
 
   return (
     <div className="min-h-screen bg-[#0e0f15] text-white pt-20 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4 py-6 border-b border-white/[0.08]">
           <div>
-            <EyebrowPill>FIREBASE EXECUTIVE CMS</EyebrowPill>
-            <h1 className="text-2xl font-bold mt-2">Admin Dashboard</h1>
+            <EyebrowPill>WORDPRESS-LIKE CMS • FIREBASE</EyebrowPill>
+            <h1 className="text-2xl font-bold mt-2">Admin Dashboard {anyDirty && <span className="text-xs text-amber-300 align-middle">● Unsaved changes</span>}</h1>
           </div>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => navigate('/')} className="px-4 py-2 rounded-xl bg-[#161822] border border-white/10 hover:border-[#D7BD91]/40 text-xs font-semibold">
-              View Public Site
-            </button>
-            <button type="button" onClick={onLogout} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-500/15 text-red-300 hover:bg-red-500/25 text-xs font-semibold">
-              <LogOut className="w-3.5 h-3.5" /> Logout
-            </button>
+            <button type="button" onClick={() => navigate('/')} className="px-4 py-2 rounded-xl bg-[#161822] border border-white/10 hover:border-[#D7BD91]/40 text-xs font-semibold">View Public Site</button>
+            <button type="button" onClick={onLogout} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-500/15 text-red-300 hover:bg-red-500/25 text-xs font-semibold"><LogOut className="w-3.5 h-3.5" /> Logout</button>
           </div>
         </div>
-
+        {notice && <div className="mt-4 px-4 py-3 rounded-xl bg-[#161822] border border-[#D7BD91]/40 text-sm">{notice}</div>}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
           <aside className="lg:col-span-3 space-y-1.5">
             {tabs.map((t) => {
               const Icon = t.icon;
               return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setTab(t.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${
-                    tab === t.id ? 'bg-[#7c56e8] text-white' : 'bg-[#161822] text-[#A7A9B4] hover:text-white border border-white/[0.06]'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" /> {t.label}
+                <button key={t.id} type="button" onClick={() => setTab(t.id)}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition text-left ${tab === t.id ? 'bg-[#7c56e8] text-white' : 'bg-[#161822] text-[#A7A9B4] hover:text-white border border-white/[0.06]'}`}>
+                  <Icon className="w-4 h-4 shrink-0" /> {t.label}
                 </button>
               );
             })}
           </aside>
-
           <main className="lg:col-span-9 space-y-6">
-            {/* OVERVIEW */}
             {tab === 'overview' && (
               <div className="space-y-6">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <LuxuryFrame innerClassName="p-5">
-                    <div className="text-xs text-[#A7A9B4]">Pending Meetings</div>
-                    <div className="text-3xl font-bold text-[#D7BD91] mt-1">{meetings.filter((m) => m.status === 'Pending').length}</div>
-                  </LuxuryFrame>
-                  <LuxuryFrame innerClassName="p-5">
-                    <div className="text-xs text-[#A7A9B4]">Confirmed Meetings</div>
-                    <div className="text-3xl font-bold text-[#9278F0] mt-1">{meetings.filter((m) => m.status === 'Confirmed').length}</div>
-                  </LuxuryFrame>
-                  <LuxuryFrame innerClassName="p-5">
-                    <div className="text-xs text-[#A7A9B4]">Unread Inquiries</div>
-                    <div className="text-3xl font-bold text-white mt-1">{messages.filter((m) => !m.read).length}</div>
-                  </LuxuryFrame>
-                  <LuxuryFrame innerClassName="p-5">
-                    <div className="text-xs text-[#A7A9B4]">Published Products</div>
-                    <div className="text-3xl font-bold text-white mt-1">{products.filter((p) => p.published !== false).length}</div>
-                  </LuxuryFrame>
+                  {[['Pending Meetings', meetings.filter((m) => m.status === 'Pending').length, 'text-[#D7BD91]'],
+                    ['Confirmed Meetings', meetings.filter((m) => m.status === 'Confirmed').length, 'text-[#9278F0]'],
+                    ['Unread Inquiries', messages.filter((m) => !m.read).length, 'text-white'],
+                    ['Published Products', products.filter((p) => p.published !== false).length, 'text-white']].map(([lbl, val, cls]) => (
+                    <LuxuryFrame key={lbl} innerClassName="p-5"><div className="text-xs text-[#A7A9B4]">{lbl}</div><div className={`text-3xl font-bold mt-1 ${cls}`}>{val}</div></LuxuryFrame>
+                  ))}
                 </div>
-
+                <LuxuryFrame innerClassName="p-6">
+                  <h3 className="text-base font-bold mb-2">কীভাবে কাজ করবেন / How to use</h3>
+                  <p className="text-sm text-[#A7A9B4] leading-relaxed">বাম পাশের মেনু থেকে যেকোনো অংশ বেছে নিন, লেখা/ছবি বদলান, তারপর <strong className="text-white">Save</strong> বাটনে ক্লিক করুন — website-এ সাথে সাথে update হবে। Profile, Hero, সব Section-এর লেখা, Products, FAQ, ছবি, রঙ — সবকিছু এখান থেকে বদলানো যায়।</p>
+                </LuxuryFrame>
                 <LuxuryFrame innerClassName="p-6">
                   <h3 className="text-base font-bold mb-4">Recent Activity Logs</h3>
-                  {activityLogs.length === 0 ? (
-                    <p className="text-xs text-[#A7A9B4]">No recent activity recorded yet.</p>
-                  ) : (
+                  {activityLogs.length === 0 ? <p className="text-xs text-[#A7A9B4]">No recent activity recorded yet.</p> : (
                     <ul className="space-y-2.5 text-xs text-[#A7A9B4]">
                       {activityLogs.slice(0, 8).map((log) => (
-                        <li key={log.id} className="flex justify-between border-b border-white/[0.06] pb-2">
-                          <span className="text-white">{log.action}</span>
-                          <span>{log.time}</span>
-                        </li>
+                        <li key={log.id} className="flex justify-between border-b border-white/[0.06] pb-2"><span className="text-white">{log.action}</span><span>{log.time}</span></li>
                       ))}
                     </ul>
                   )}
@@ -2540,124 +2770,204 @@ function AdminDashboardPage({
               </div>
             )}
 
-            {/* MEETINGS & AVAILABILITY */}
+            {tab === 'profile' && (
+              <LuxuryFrame innerClassName="p-6 space-y-5">
+                <h3 className="text-base font-bold">Profile / প্রোফাইল ও যোগাযোগ</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <AField label="Full Name / নাম" value={profileForm.fullName} onChange={(v) => setProfileForm({ ...profileForm, fullName: v })} />
+                  <AField label="Primary Title / পদবি" value={profileForm.primaryTitle} onChange={(v) => setProfileForm({ ...profileForm, primaryTitle: v })} />
+                  <AField label="Portrait Subtitle / ছবির নিচের লেখা" value={profileForm.portraitSubtitle} onChange={(v) => setProfileForm({ ...profileForm, portraitSubtitle: v })} />
+                  <AField label="Monogram (ছবি না থাকলে)" value={profileForm.monogram} onChange={(v) => setProfileForm({ ...profileForm, monogram: v })} />
+                  <div className="sm:col-span-2"><AImage label="Portrait Photo / প্রধান ছবি" value={profileForm.portraitUrl} media={media} notify={notify} onChange={(v) => setProfileForm({ ...profileForm, portraitUrl: v })} /></div>
+                  <AField label="Phone / ফোন" value={profileForm.phone} onChange={(v) => setProfileForm({ ...profileForm, phone: v, phoneHref: 'tel:' + v.replace(/[^+0-9]/g, '') })} />
+                  <AField label="Email / ইমেইল" value={profileForm.email} onChange={(v) => setProfileForm({ ...profileForm, email: v })} />
+                  <AField label="WhatsApp Link" value={profileForm.whatsappUrl} onChange={(v) => setProfileForm({ ...profileForm, whatsappUrl: v })} />
+                  <AField label="Facebook Link" value={profileForm.facebookUrl} onChange={(v) => setProfileForm({ ...profileForm, facebookUrl: v })} />
+                  <AField label="Messenger Link" value={profileForm.messengerUrl} onChange={(v) => setProfileForm({ ...profileForm, messengerUrl: v })} />
+                  <AField label="Location / এলাকা" value={profileForm.location} onChange={(v) => setProfileForm({ ...profileForm, location: v })} />
+                  <AField label="Address / ঠিকানা" value={profileForm.address} onChange={(v) => setProfileForm({ ...profileForm, address: v })} />
+                  <AField label="Sponsor Code" value={profileForm.sponsorCode} onChange={(v) => setProfileForm({ ...profileForm, sponsorCode: v })} />
+                  <div className="sm:col-span-2"><AField label="DXN Registration Link" value={profileForm.registrationUrl} onChange={(v) => setProfileForm({ ...profileForm, registrationUrl: v })} /></div>
+                  <div className="sm:col-span-2"><AArea label="Biography / জীবনী (Bengali)" rows={4} value={profileForm.bioBn} onChange={(v) => setProfileForm({ ...profileForm, bioBn: v })} /></div>
+                  <div className="sm:col-span-2"><AArea label="Intro Headline / পরিচিতি শিরোনাম" rows={2} value={profileForm.introHeadlineBn} onChange={(v) => setProfileForm({ ...profileForm, introHeadlineBn: v })} /></div>
+                </div>
+                <ASaveBar dirty={dirty(profileForm, profile)} onSave={() => setProfileData(profileForm)} />
+              </LuxuryFrame>
+            )}
+
+            {tab === 'hero' && (
+              <LuxuryFrame innerClassName="p-6 space-y-5">
+                <h3 className="text-base font-bold">Hero Section / হিরো সেকশন</h3>
+                <AArea label="Hero Headline / প্রধান শিরোনাম" rows={2} value={profileForm.heroHeadlineBn} onChange={(v) => setProfileForm({ ...profileForm, heroHeadlineBn: v })} />
+                <AArea label="Hero Subheading / উপ-শিরোনাম" rows={3} value={profileForm.heroSubheadingBn} onChange={(v) => setProfileForm({ ...profileForm, heroSubheadingBn: v })} />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {['heroCtaRegister', 'heroCtaMeeting', 'heroCtaWhatsapp', 'heroCtaAbout'].map((k) => (
+                    <AField key={k} label={'Button: ' + k} value={siteForm.texts[k]} onChange={(v) => setText(k, v)} />
+                  ))}
+                </div>
+                <AList title="Hero Badges / Stats (ঐচ্ছিক)" items={siteForm.heroBadges || []} onChange={(v) => setSiteKey('heroBadges', v)}
+                  fields={[{ key: 'value', label: 'Value (যেমন 100+)' }, { key: 'label', label: 'Label (যেমন Team Members)' }]}
+                  newItem={{ value: '', label: '' }} titleKey="label" media={media} notify={notify} />
+                <ASaveBar dirty={dirty(profileForm, profile) || dirty(siteForm, site)} onSave={async () => { await setProfileData(profileForm); await saveSite(siteForm); }} />
+              </LuxuryFrame>
+            )}
+
+            {tab === 'sections' && (
+              <div className="space-y-6">
+                <LuxuryFrame innerClassName="p-6 space-y-6">
+                  <h3 className="text-base font-bold">All Section Texts / সব সেকশনের লেখা</h3>
+                  {TEXT_GROUPS.map(([group, keys]) => (
+                    <div key={group} className="space-y-3">
+                      <h4 className="text-sm font-bold text-[#D7BD91]">{group}</h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {keys.map((k) => (
+                          <div key={k} className={(siteForm.texts[k] || '').length > 90 ? 'sm:col-span-2' : ''}>
+                            {(siteForm.texts[k] || '').length > 90
+                              ? <AArea label={k} rows={3} value={siteForm.texts[k]} onChange={(v) => setText(k, v)} />
+                              : <AField label={k} value={siteForm.texts[k]} onChange={(v) => setText(k, v)} />}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                  <ASaveBar dirty={dirty(siteForm, site)} onSave={() => saveSite(siteForm)} />
+                </LuxuryFrame>
+                <LuxuryFrame innerClassName="p-6 space-y-6">
+                  <AList title="Professional Identities / পেশাদার পরিচয় কার্ড" items={siteForm.identities} onChange={(v) => setSiteKey('identities', v)}
+                    fields={[{ key: 'bn', label: 'Title (Bangla)' }, { key: 'en', label: 'Title (English)' }, { key: 'iconName', label: 'Icon', type: 'icon' }, { key: 'desc', label: 'Description', type: 'area' }]}
+                    newItem={{ bn: '', en: '', iconName: 'Award', desc: '' }} titleKey="bn" media={media} notify={notify} />
+                  <AList title="Why Connect Cards / কেন যুক্ত হবেন কার্ড" items={siteForm.whyConnect} onChange={(v) => setSiteKey('whyConnect', v)}
+                    fields={[{ key: 'title', label: 'Title (Bangla)' }, { key: 'en', label: 'Title (English)' }, { key: 'iconName', label: 'Icon', type: 'icon' }, { key: 'desc', label: 'Description', type: 'area' }]}
+                    newItem={{ title: '', en: '', iconName: 'Sparkles', desc: '' }} titleKey="title" media={media} notify={notify} />
+                  <AList title="Registration Steps / রেজিস্ট্রেশন ধাপ" items={siteForm.conversionSteps} onChange={(v) => setSiteKey('conversionSteps', v)}
+                    fields={[{ key: 'num', label: 'Number' }, { key: 'label', label: 'Label' }]}
+                    newItem={{ num: '07', label: '' }} titleKey="label" media={media} notify={notify} />
+                  <AList title="Leadership Philosophy / নেতৃত্ব দর্শন" items={siteForm.philosophy} onChange={(v) => setSiteKey('philosophy', v)}
+                    fields={[{ key: 'num', label: 'Number' }, { key: 'bn', label: 'Title (Bangla)' }, { key: 'en', label: 'Title (English)' }, { key: 'desc', label: 'Description', type: 'area' }]}
+                    newItem={{ num: '09', bn: '', en: '', desc: '' }} titleKey="bn" media={media} notify={notify} />
+                  <AList title="Team Methodology / টিম ধাপসমূহ" items={siteForm.methodology} onChange={(v) => setSiteKey('methodology', v)}
+                    fields={[{ key: 'step', label: 'Step' }, { key: 'bn', label: 'Title (Bangla)' }, { key: 'en', label: 'Title (English)' }, { key: 'desc', label: 'Description', type: 'area' }]}
+                    newItem={{ step: '09', bn: '', en: '', desc: '' }} titleKey="bn" media={media} notify={notify} />
+                  <div>
+                    <label className={aLabel}>Contact Form Topics / যোগাযোগ ফর্মের বিষয় (প্রতি লাইনে একটি)</label>
+                    <textarea rows={5} value={(siteForm.contactTopics || []).join('\n')} onChange={(e) => setSiteKey('contactTopics', e.target.value.split('\n').filter(Boolean))} className={aInput} />
+                  </div>
+                  <ASaveBar dirty={dirty(siteForm, site)} onSave={() => saveSite(siteForm)} />
+                </LuxuryFrame>
+              </div>
+            )}
+
+            {tab === 'capabilities' && (
+              <LuxuryFrame innerClassName="p-6 space-y-4">
+                <AList title="Capabilities / দক্ষতা" items={capsForm} onChange={setCapsForm}
+                  fields={[{ key: 'num', label: 'Number' }, { key: 'bn', label: 'Title (Bangla)' }, { key: 'en', label: 'Title (English)' }, { key: 'category', label: 'Category' }, { key: 'desc', label: 'Description', type: 'area' }]}
+                  newItem={{ num: '', bn: '', en: '', category: 'Leadership', desc: '' }} titleKey="bn" media={media} notify={notify} />
+                <ASaveBar dirty={dirty(capsForm, capabilities)} onSave={() => saveCapabilities(capsForm)} />
+              </LuxuryFrame>
+            )}
+
+            {tab === 'products' && (
+              <LuxuryFrame innerClassName="p-6 space-y-4">
+                <AList title="Products / পণ্য" items={prodForm} onChange={setProdForm}
+                  fields={[{ key: 'name', label: 'Product Name' }, { key: 'category', label: 'Category' }, { key: 'price', label: 'Price / দাম (ঐচ্ছিক)' }, { key: 'imageUrl', label: 'Product Image / ছবি', type: 'image' }, { key: 'description', label: 'Description', type: 'area' }, { key: 'ingredients', label: 'Ingredients / উপাদান', type: 'area', rows: 2 }, { key: 'usage', label: 'Usage / ব্যবহারবিধি', type: 'area', rows: 2 }, { key: 'sourceUrl', label: 'Official Source Link' }, { key: 'published', label: 'Published / প্রকাশিত', type: 'check' }]}
+                  newItem={{ name: '', category: 'Coffee Products', price: '', imageUrl: '', description: '', ingredients: '', usage: '', sourceUrl: 'https://www.dxn2u.com/product/', published: true }}
+                  titleKey="name" media={media} notify={notify} />
+                <ASaveBar dirty={dirty(prodForm, products)} onSave={() => saveProducts(prodForm)} />
+              </LuxuryFrame>
+            )}
+
+            {tab === 'chapters' && (
+              <LuxuryFrame innerClassName="p-6 space-y-4">
+                <AList title="DXN Guide Chapters / গাইড অধ্যায়" items={chForm} onChange={setChForm}
+                  fields={[{ key: 'number', label: 'Chapter Number' }, { key: 'title', label: 'Title (Bangla)' }, { key: 'enTitle', label: 'Title (English)' }, { key: 'content', label: 'Content / মূল লেখা', type: 'area', rows: 10 }, { key: 'published', label: 'Published / প্রকাশিত', type: 'check' }]}
+                  newItem={{ number: '১২', title: '', enTitle: '', content: '', published: true }}
+                  titleKey="title" media={media} notify={notify} />
+                <ASaveBar dirty={dirty(chForm, chapters)} onSave={() => saveChapters(chForm, true)} label="Publish / প্রকাশ করুন" />
+              </LuxuryFrame>
+            )}
+
+            {tab === 'faq' && (
+              <LuxuryFrame innerClassName="p-6 space-y-4">
+                <AList title="FAQ / প্রশ্নোত্তর" items={siteForm.faqs} onChange={(v) => setSiteKey('faqs', v)}
+                  fields={[{ key: 'q', label: 'Question / প্রশ্ন', type: 'area', rows: 2 }, { key: 'a', label: 'Answer / উত্তর', type: 'area', rows: 4 }]}
+                  newItem={{ q: '', a: '' }} titleKey="q" media={media} notify={notify} />
+                <ASaveBar dirty={dirty(siteForm, site)} onSave={() => saveSite(siteForm)} />
+              </LuxuryFrame>
+            )}
+
             {tab === 'meetings' && (
               <div className="space-y-6">
                 <LuxuryFrame innerClassName="p-6 space-y-4">
                   <h3 className="text-base font-bold">Meeting Bookings ({meetings.length})</h3>
-                  {meetings.length === 0 ? (
-                    <p className="text-xs text-[#A7A9B4]">No meeting bookings yet.</p>
-                  ) : (
+                  {meetings.length === 0 ? <p className="text-xs text-[#A7A9B4]">No meeting bookings yet.</p> : (
                     <div className="space-y-3">
                       {meetings.map((m) => (
                         <div key={m.id} className="rounded-xl bg-[#0e0f15] border border-white/[0.08] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                           <div className="space-y-1">
-                            <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs text-[#D7BD91]">{m.reference}</span>
-                              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#7c56e8]/20 text-[#9278F0]">{m.status}</span>
-                            </div>
+                            <div className="flex items-center gap-2"><span className="font-mono text-xs text-[#D7BD91]">{m.reference}</span><span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#7c56e8]/20 text-[#9278F0]">{m.status}</span></div>
                             <div className="font-semibold text-sm">{m.fullName} • {m.phone}</div>
                             <div className="text-xs text-[#A7A9B4]">{m.date} at {m.time} • {m.mode} • {m.purpose}</div>
                           </div>
                           <div className="flex flex-wrap gap-1.5">
-                            <button type="button" onClick={() => updateMeetingStatus(m.id, 'Confirmed')} className="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-semibold">Approve</button>
-                            <button type="button" onClick={() => updateMeetingStatus(m.id, 'Rescheduled')} className="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-semibold">Reschedule</button>
-                            <button type="button" onClick={() => updateMeetingStatus(m.id, 'Completed')} className="px-2.5 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 text-xs font-semibold">Complete</button>
-                            <button type="button" onClick={() => updateMeetingStatus(m.id, 'Cancelled')} className="px-2.5 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold">Cancel</button>
-                            <a
-                              href={`https://wa.me/${(m.phone || '').replace(/[^0-9]/g, '')}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="px-2.5 py-1.5 rounded-lg bg-[#D7BD91]/15 text-[#D7BD91] text-xs font-semibold"
-                            >
-                              WhatsApp
-                            </a>
+                            {['Confirmed', 'Rescheduled', 'Completed', 'Cancelled'].map((st) => (
+                              <button key={st} type="button" onClick={() => updateMeetingStatus(m.id, st)} className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold">{st}</button>
+                            ))}
+                            <a href={`https://wa.me/${(m.phone || '').replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1.5 rounded-lg bg-[#D7BD91]/15 text-[#D7BD91] text-xs font-semibold">WhatsApp</a>
                           </div>
                         </div>
                       ))}
                     </div>
                   )}
                 </LuxuryFrame>
-
                 <LuxuryFrame innerClassName="p-6 space-y-5">
-                  <h3 className="text-base font-bold">Availability Settings</h3>
+                  <h3 className="text-base font-bold">Availability Settings / মিটিং সেটিংস</h3>
                   <div>
                     <div className="text-xs text-[#A7A9B4] mb-2">Available Weekdays</div>
                     <div className="flex flex-wrap gap-2">
                       {dayLabels.map((lbl, idx) => {
-                        const active = meetingSettings.availableDays.includes(idx);
+                        const active = meetForm.availableDays.includes(idx);
                         return (
-                          <button
-                            key={lbl}
-                            type="button"
-                            onClick={() => {
-                              const next = active
-                                ? meetingSettings.availableDays.filter((d) => d !== idx)
-                                : [...meetingSettings.availableDays, idx];
-                              saveMeetingSettings({ ...meetingSettings, availableDays: next });
-                            }}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                              active ? 'bg-[#7c56e8] text-white' : 'bg-[#0e0f15] text-[#A7A9B4] border border-white/10'
-                            }`}
-                          >
-                            {lbl}
-                          </button>
+                          <button key={lbl} type="button" onClick={() => setMeetForm({ ...meetForm, availableDays: active ? meetForm.availableDays.filter((d) => d !== idx) : [...meetForm.availableDays, idx] })}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${active ? 'bg-[#7c56e8] text-white' : 'bg-[#0e0f15] text-[#A7A9B4] border border-white/10'}`}>{lbl}</button>
                         );
                       })}
                     </div>
                   </div>
-                  <div className="flex gap-2">
-                    <input
-                      type="date"
-                      value={blockedInput}
-                      onChange={(e) => setBlockedInput(e.target.value)}
-                      className="px-3 py-2 rounded-xl bg-[#0e0f15] border border-white/10 text-xs text-white"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (!blockedInput) return;
-                        const next = Array.from(new Set([...(meetingSettings.blockedDates || []), blockedInput]));
-                        saveMeetingSettings({ ...meetingSettings, blockedDates: next });
-                        setBlockedInput('');
-                      }}
-                      className="px-4 py-2 rounded-xl bg-[#7c56e8] text-xs font-semibold"
-                    >
-                      Block Date
-                    </button>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label className={aLabel}>Time Slots (প্রতি লাইনে একটি)</label>
+                      <textarea rows={6} value={(meetForm.timeSlots || []).join('\n')} onChange={(e) => setMeetForm({ ...meetForm, timeSlots: e.target.value.split('\n').filter(Boolean) })} className={aInput} /></div>
+                    <div><label className={aLabel}>Meeting Modes (প্রতি লাইনে একটি)</label>
+                      <textarea rows={6} value={(meetForm.modes || []).join('\n')} onChange={(e) => setMeetForm({ ...meetForm, modes: e.target.value.split('\n').filter(Boolean) })} className={aInput} /></div>
+                    <AField label="Duration (minutes)" value={String(meetForm.durationMinutes ?? 30)} onChange={(v) => setMeetForm({ ...meetForm, durationMinutes: parseInt(v) || 30 })} />
                   </div>
-                  {(meetingSettings.blockedDates || []).length > 0 && (
+                  <div className="flex gap-2">
+                    <input type="date" value={blockedInput} onChange={(e) => setBlockedInput(e.target.value)} className="px-3 py-2 rounded-xl bg-[#0e0f15] border border-white/10 text-xs text-white" />
+                    <button type="button" onClick={() => { if (!blockedInput) return; setMeetForm({ ...meetForm, blockedDates: Array.from(new Set([...(meetForm.blockedDates || []), blockedInput])) }); setBlockedInput(''); }} className="px-4 py-2 rounded-xl bg-[#7c56e8] text-xs font-semibold">Block Date</button>
+                  </div>
+                  {(meetForm.blockedDates || []).length > 0 && (
                     <div className="flex flex-wrap gap-2">
-                      {meetingSettings.blockedDates.map((d) => (
-                        <span key={d} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-500/15 text-red-300 text-xs">
-                          {d}
-                          <button type="button" onClick={() => saveMeetingSettings({ ...meetingSettings, blockedDates: meetingSettings.blockedDates.filter((x) => x !== d) })}>
-                            <X className="w-3 h-3" />
-                          </button>
+                      {meetForm.blockedDates.map((d) => (
+                        <span key={d} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-500/15 text-red-300 text-xs">{d}
+                          <button type="button" onClick={() => setMeetForm({ ...meetForm, blockedDates: meetForm.blockedDates.filter((x) => x !== d) })}><X className="w-3 h-3" /></button>
                         </span>
                       ))}
                     </div>
                   )}
+                  <AList title="Meeting Types / মিটিংয়ের ধরন" items={siteForm.meetingTypes} onChange={(v) => setSiteKey('meetingTypes', v)}
+                    fields={[{ key: 'bn', label: 'Title (Bangla)' }, { key: 'en', label: 'Title (English)' }]}
+                    newItem={{ bn: '', en: '' }} titleKey="bn" media={media} notify={notify} />
+                  <ASaveBar dirty={dirty(meetForm, meetingSettings) || dirty(siteForm, site)} onSave={async () => { await saveMeetingSettings(meetForm); await saveSite(siteForm); }} />
                 </LuxuryFrame>
               </div>
             )}
 
-            {/* INQUIRIES */}
             {tab === 'messages' && (
               <LuxuryFrame innerClassName="p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h3 className="text-base font-bold">Visitor Inquiries ({messages.length})</h3>
-                  <input
-                    type="text"
-                    value={msgSearch}
-                    onChange={(e) => setMsgSearch(e.target.value)}
-                    placeholder="Search inquiries..."
-                    className="px-3.5 py-2 rounded-xl bg-[#0e0f15] border border-white/10 text-xs text-white"
-                  />
+                  <input type="text" value={msgSearch} onChange={(e) => setMsgSearch(e.target.value)} placeholder="Search inquiries..." className="px-3.5 py-2 rounded-xl bg-[#0e0f15] border border-white/10 text-xs text-white" />
                 </div>
-                {filteredMessages.length === 0 ? (
-                  <p className="text-xs text-[#A7A9B4]">No inquiries found.</p>
-                ) : (
+                {filteredMessages.length === 0 ? <p className="text-xs text-[#A7A9B4]">No inquiries found.</p> : (
                   <div className="space-y-3">
                     {filteredMessages.map((msg) => (
                       <div key={msg.id} className={`rounded-xl p-4 border ${msg.read ? 'bg-[#0e0f15]/60 border-white/5' : 'bg-[#0e0f15] border-[#7c56e8]/40'}`}>
@@ -2668,9 +2978,7 @@ function AdminDashboardPage({
                             <p className="text-xs text-[#A7A9B4] mt-2 leading-relaxed">{msg.message}</p>
                           </div>
                           <div className="flex gap-2">
-                            {!msg.read && (
-                              <button type="button" onClick={() => updateMessageStatus(msg.id, true)} className="px-3 py-1 rounded-lg bg-[#7c56e8]/20 text-[#9278F0] text-xs">Mark Read</button>
-                            )}
+                            {!msg.read && <button type="button" onClick={() => updateMessageStatus(msg.id, true)} className="px-3 py-1 rounded-lg bg-[#7c56e8]/20 text-[#9278F0] text-xs">Mark Read</button>}
                             <button type="button" onClick={() => deleteMessage(msg.id)} className="p-1.5 rounded-lg bg-red-500/15 text-red-300"><Trash2 className="w-3.5 h-3.5" /></button>
                           </div>
                         </div>
@@ -2681,139 +2989,70 @@ function AdminDashboardPage({
               </LuxuryFrame>
             )}
 
-            {/* PROFILE, PORTRAIT UPLOAD & SEO */}
-            {tab === 'profile' && (
+            {tab === 'media' && (
               <LuxuryFrame innerClassName="p-6 space-y-5">
-                <h3 className="text-base font-bold">Profile, Portrait Photo & SEO Settings</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs text-[#A7A9B4] mb-1">Full Name</label>
-                    <input value={profileForm.fullName} onChange={(e) => setProfileForm({ ...profileForm, fullName: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm" />
-                  </div>
-                  <div>
-                    <label className="block text-xs text-[#A7A9B4] mb-1">Primary Title</label>
-                    <input value={profileForm.primaryTitle} onChange={(e) => setProfileForm({ ...profileForm, primaryTitle: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm" />
-                  </div>
-                  <div className="sm:col-span-2 space-y-2">
-                    <label className="block text-xs text-[#A7A9B4]">Portrait Photo (Paste URL or Upload Local File)</label>
-                    <div className="flex flex-col sm:flex-row gap-2">
-                      <input
-                        placeholder="https://... (Leave empty for OFB Luxury Monogram)"
-                        value={profileForm.portraitUrl}
-                        onChange={(e) => setProfileForm({ ...profileForm, portraitUrl: e.target.value })}
-                        className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm"
-                      />
-                      <label className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#D7BD91]/15 text-[#D7BD91] border border-[#D7BD91]/30 text-xs font-semibold cursor-pointer hover:bg-[#D7BD91]/25">
-                        <Upload className="w-4 h-4" /> Upload Photo
-                        <input type="file" accept="image/*" onChange={handlePortraitUpload} className="hidden" />
-                      </label>
-                    </div>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs text-[#A7A9B4] mb-1">Hero Headline (Bengali)</label>
-                    <input value={profileForm.heroHeadlineBn} onChange={(e) => setProfileForm({ ...profileForm, heroHeadlineBn: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm" />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs text-[#A7A9B4] mb-1">Biography (Bengali)</label>
-                    <textarea rows={3} value={profileForm.bioBn} onChange={(e) => setProfileForm({ ...profileForm, bioBn: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm" />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs text-[#A7A9B4] mb-1">SEO Page Title</label>
-                    <input value={profileForm.seoTitle} onChange={(e) => setProfileForm({ ...profileForm, seoTitle: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm" />
-                  </div>
-                </div>
-                <button type="button" onClick={() => setProfileData(profileForm)} className="px-6 py-3 rounded-xl bg-[#7c56e8] hover:bg-[#8d6bf0] text-sm font-semibold">
-                  Save Profile & SEO to Firestore
-                </button>
-              </LuxuryFrame>
-            )}
-
-            {/* DXN ARTICLE CMS */}
-            {tab === 'article' && activeChapter && (
-              <LuxuryFrame innerClassName="p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-base font-bold">DXN Guide Article CMS (11 Chapters)</h3>
-                  <select
-                    value={editingChId}
-                    onChange={(e) => setEditingChId(e.target.value)}
-                    className="px-3 py-2 rounded-xl bg-[#0e0f15] border border-white/10 text-xs text-white"
-                  >
-                    {chapters.map((c) => (
-                      <option key={c.id} value={c.id}>{c.number}. {c.title}</option>
-                    ))}
-                  </select>
+                  <h3 className="text-base font-bold">Media Library / ছবির লাইব্রেরি ({media.length})</h3>
+                  <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#7c56e8] text-xs font-semibold cursor-pointer">
+                    <Upload className="w-4 h-4" /> Upload Images
+                    <input type="file" accept="image/*" multiple onChange={uploadMedia} className="hidden" />
+                  </label>
                 </div>
-                <input
-                  value={activeChapter.title}
-                  onChange={(e) => saveChapters(chapters.map((c) => (c.id === activeChapter.id ? { ...c, title: e.target.value } : c)), false)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm font-semibold"
-                />
-                <textarea
-                  rows={10}
-                  value={activeChapter.content}
-                  onChange={(e) => saveChapters(chapters.map((c) => (c.id === activeChapter.id ? { ...c, content: e.target.value } : c)), false)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0e0f15] border border-white/10 text-sm leading-relaxed"
-                />
-                <button type="button" onClick={() => saveChapters(chapters, true)} className="px-6 py-2.5 rounded-xl bg-[#7c56e8] text-sm font-semibold">
-                  Publish Chapter Changes
-                </button>
+                <p className="text-xs text-[#A7A9B4]">ছবি auto-compress হয়ে database-এ save হয় (প্রতিটি সর্বোচ্চ ~700KB)। মোট ব্যবহার: {mediaKB}KB / ~900KB। Profile/Product ছবির জায়গায় "Media Library থেকে নিন" দিয়ে এখানকার ছবি ব্যবহার করা যায়।</p>
+                {media.length === 0 ? <p className="text-xs text-[#A7A9B4]">কোনো ছবি নেই — Upload করুন।</p> : (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    {media.map((m) => (
+                      <div key={m.id} className="rounded-xl overflow-hidden border border-white/10 bg-[#0e0f15]">
+                        <img src={m.dataUrl} alt={m.name} className="w-full h-28 object-cover" />
+                        <div className="p-2 flex items-center justify-between gap-2">
+                          <span className="text-[10px] text-[#A7A9B4] truncate">{m.name}</span>
+                          <button type="button" onClick={() => { if (window.confirm('Delete this image?')) saveMedia(media.filter((x) => x.id !== m.id)); }} className="p-1 rounded bg-red-500/15 text-red-300 shrink-0"><Trash2 className="w-3.5 h-3.5" /></button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </LuxuryFrame>
             )}
 
-            {/* PRODUCT CMS */}
-            {tab === 'products' && (
-              <div className="space-y-6">
-                <LuxuryFrame innerClassName="p-6 space-y-4">
-                  <h3 className="text-base font-bold">Add Verified DXN Product</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input placeholder="Product Name" value={newProd.name} onChange={(e) => setNewProd({ ...newProd, name: e.target.value })} className="px-3.5 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm" />
-                    <input placeholder="Category" value={newProd.category} onChange={(e) => setNewProd({ ...newProd, category: e.target.value })} className="px-3.5 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm" />
-                    <textarea placeholder="Factual Description (No medical claims)" rows={2} value={newProd.description} onChange={(e) => setNewProd({ ...newProd, description: e.target.value })} className="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-[#0e0f15] border border-white/10 text-sm" />
+            {tab === 'seo' && (
+              <LuxuryFrame innerClassName="p-6 space-y-5">
+                <h3 className="text-base font-bold">SEO & Theme / SEO ও রঙ</h3>
+                <AField label="SEO Page Title" value={profileForm.seoTitle} onChange={(v) => setProfileForm({ ...profileForm, seoTitle: v })} />
+                <AArea label="Meta Description" rows={3} value={profileForm.seoDescription} onChange={(v) => setProfileForm({ ...profileForm, seoDescription: v })} />
+                <AField label="Canonical URL" value={profileForm.canonicalUrl} onChange={(v) => setProfileForm({ ...profileForm, canonicalUrl: v })} />
+                <div>
+                  <label className={aLabel}>Accent Color / প্রধান রঙ (বাটন ও highlight)</label>
+                  <div className="flex items-center gap-3">
+                    <input type="color" value={siteForm.accentColor || '#7c56e8'} onChange={(e) => setSiteKey('accentColor', e.target.value)} className="w-14 h-11 rounded-xl bg-[#0e0f15] border border-white/10 cursor-pointer" />
+                    <input value={siteForm.accentColor || ''} onChange={(e) => setSiteKey('accentColor', e.target.value)} className={aInput + ' max-w-[160px]'} />
+                    <button type="button" onClick={() => setSiteKey('accentColor', '#7c56e8')} className="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold">Default Violet</button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!newProd.name.trim()) return;
-                      saveProducts([...products, { ...newProd, id: 'p_' + Date.now() }]);
-                      setNewProd({ name: '', category: 'Coffee Products', description: '', ingredients: '', usage: '', sourceUrl: 'https://www.dxn2u.com/product/', published: true });
-                    }}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#7c56e8] text-xs font-semibold"
-                  >
-                    <Plus className="w-4 h-4" /> Add Product
-                  </button>
-                </LuxuryFrame>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {products.map((p) => (
-                    <LuxuryFrame key={p.id} innerClassName="p-4 flex justify-between items-start gap-3">
-                      <div>
-                        <div className="text-xs text-[#D7BD91]">{p.category}</div>
-                        <div className="font-semibold text-sm">{p.name}</div>
-                      </div>
-                      <button type="button" onClick={() => saveProducts(products.filter((x) => x.id !== p.id))} className="p-1.5 rounded-lg bg-red-500/15 text-red-300">
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </LuxuryFrame>
-                  ))}
                 </div>
-              </div>
+                <ASaveBar dirty={dirty(profileForm, profile) || dirty(siteForm, site)} onSave={async () => { await setProfileData(profileForm); await saveSite(siteForm); }} />
+              </LuxuryFrame>
             )}
 
-            {/* 24 CAPABILITIES */}
-            {tab === 'skills' && (
-              <LuxuryFrame innerClassName="p-6 space-y-4">
-                <h3 className="text-base font-bold">24 Leadership Capabilities ({capabilities.length})</h3>
-                <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
-                  {capabilities.map((c) => (
-                    <div key={c.id} className="p-3 rounded-xl bg-[#0e0f15] border border-white/[0.06] flex items-center justify-between gap-3 text-xs">
-                      <div>
-                        <span className="font-mono text-[#D7BD91] mr-2">{c.num}</span>
-                        <span className="font-semibold text-white">{c.bn}</span>
-                        <span className="text-[#A7A9B4] ml-2">({c.en})</span>
-                      </div>
-                      <span className="px-2 py-0.5 rounded bg-white/5 text-[#A7A9B4]">{c.category}</span>
-                    </div>
-                  ))}
+            {tab === 'settings' && (
+              <LuxuryFrame innerClassName="p-6 space-y-6">
+                <h3 className="text-base font-bold">Settings / সেটিংস, Backup ও Reset</h3>
+                <div className="space-y-2">
+                  <h4 className="text-sm font-bold">Export Backup / ব্যাকআপ ডাউনলোড</h4>
+                  <p className="text-xs text-[#A7A9B4]">সব content (profile, sections, products, FAQ, media) একটি JSON file-এ download হবে।</p>
+                  <button type="button" onClick={exportJson} className="px-5 py-2.5 rounded-xl bg-[#7c56e8] text-sm font-semibold">Export JSON</button>
+                </div>
+                <div className="space-y-2">
+                  <h4 className="text-sm font-bold">Import Backup / ব্যাকআপ ফিরিয়ে আনা</h4>
+                  <p className="text-xs text-[#A7A9B4]">আগে export করা JSON file বেছে নিলে সেই content website-এ বসে যাবে।</p>
+                  <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm font-semibold cursor-pointer">
+                    <Upload className="w-4 h-4" /> Import JSON
+                    <input type="file" accept="application/json" onChange={importJson} className="hidden" />
+                  </label>
+                </div>
+                <div className="space-y-2 border-t border-red-500/20 pt-5">
+                  <h4 className="text-sm font-bold text-red-300">Reset to Defaults / আগের অবস্থায় ফেরত</h4>
+                  <p className="text-xs text-[#A7A9B4]">সব content মূল default অবস্থায় ফিরে যাবে। Messages ও Meetings মুছবে না।</p>
+                  <button type="button" onClick={() => { if (window.confirm('সব content default-এ reset করবেন? এই কাজ ফেরানো যাবে না (Export করে রাখলে ফেরানো যাবে)।')) resetAllContent(); }} className="px-5 py-2.5 rounded-xl bg-red-500/20 text-red-300 text-sm font-semibold">Reset All Content</button>
                 </div>
               </LuxuryFrame>
             )}
@@ -2823,6 +3062,7 @@ function AdminDashboardPage({
     </div>
   );
 }
+
 
 // ============================================================================
 // 11. MAIN APPLICATION ROOT
@@ -2854,7 +3094,9 @@ export default function App() {
   const contactRef = useRef(null);
 
   const [profile, setProfile] = useState(() => (db ? DEFAULT_PROFILE : { ...DEFAULT_PROFILE, ...lsLoad('profile', {}) }));
-  const [capabilities, setCapabilities] = useState(DEFAULT_CAPABILITIES);
+  const [capabilities, setCapabilities] = useState(() => (db ? DEFAULT_CAPABILITIES : lsLoad('capabilities', DEFAULT_CAPABILITIES)));
+  const [site, setSite] = useState(() => mergeSite(db ? null : lsLoad('site', null)));
+  const [media, setMedia] = useState(() => (db ? [] : lsLoad('media', [])));
   const [chapters, setChapters] = useState(() => (db ? DEFAULT_DXN_CHAPTERS : lsLoad('chapters', DEFAULT_DXN_CHAPTERS)));
   const [products, setProducts] = useState(() => (db ? DEFAULT_PRODUCTS : lsLoad('products', DEFAULT_PRODUCTS)));
   const [meetings, setMeetings] = useState(() => (db ? [] : lsLoad('meetings', [])));
@@ -2870,6 +3112,9 @@ export default function App() {
   useEffect(() => { if (!db) lsSave('meetings', meetings); }, [meetings]);
   useEffect(() => { if (!db) lsSave('meetingSettings', meetingSettings); }, [meetingSettings]);
   useEffect(() => { if (!db) lsSave('messages', messages); }, [messages]);
+  useEffect(() => { if (!db) lsSave('capabilities', capabilities); }, [capabilities]);
+  useEffect(() => { if (!db) lsSave('site', site); }, [site]);
+  useEffect(() => { if (!db) lsSave('media', media); }, [media]);
 
   const showToast = useCallback((msg) => {
     setToast(msg);
@@ -2895,7 +3140,19 @@ export default function App() {
       '/admin': `Admin Dashboard | ${profile.fullName}`
     };
     document.title = titles[route] || profile.seoTitle;
+    let meta = document.querySelector('meta[name="description"]');
+    if (!meta) { meta = document.createElement('meta'); meta.setAttribute('name', 'description'); document.head.appendChild(meta); }
+    meta.setAttribute('content', profile.seoDescription || '');
+    if (profile.canonicalUrl) {
+      let link = document.querySelector('link[rel="canonical"]');
+      if (!link) { link = document.createElement('link'); link.setAttribute('rel', 'canonical'); document.head.appendChild(link); }
+      link.setAttribute('href', profile.canonicalUrl);
+    }
   }, [route, profile]);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty('--ofb-accent', site.accentColor || '#7c56e8');
+  }, [site.accentColor]);
 
   // RULE 3: Authenticate FIRST
   useEffect(() => {
@@ -2944,6 +3201,10 @@ export default function App() {
       if (sk?.items?.length) setCapabilities(sk.items);
       const pr = docs.find((d) => d.id === 'productsList');
       if (pr?.items?.length) setProducts(pr.items);
+      const sc = docs.find((d) => d.id === 'siteContent');
+      if (sc?.data) setSite(mergeSite(sc.data));
+      const ml = docs.find((d) => d.id === 'mediaLibrary');
+      if (ml?.items) setMedia(ml.items);
     });
     sub('meetings', (docs) => {
       docs.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
@@ -3071,6 +3332,65 @@ export default function App() {
     showToast('Products updated!');
   };
 
+  const saveCapabilities = async (next) => {
+    setCapabilities(next);
+    if (user && db) {
+      try { await setDoc(getPublicDoc('content', 'skillsList'), { items: next }); } catch (e) { showToast('Save failed: ' + (e.message || e)); return; }
+    }
+    await logActivity('Updated capabilities');
+    showToast('Capabilities saved! (সংরক্ষিত হয়েছে)');
+  };
+
+  const saveSite = async (next) => {
+    setSite(next);
+    if (user && db) {
+      try { await setDoc(getPublicDoc('content', 'siteContent'), { data: next }); }
+      catch (e) { showToast('Save failed (সম্ভবত ছবি/ডেটা বেশি বড়): ' + (e.message || e)); return false; }
+    }
+    await logActivity('Updated site content');
+    showToast('Saved! (সংরক্ষিত হয়েছে)');
+    return true;
+  };
+
+  const saveMedia = async (next) => {
+    setMedia(next);
+    if (user && db) {
+      try { await setDoc(getPublicDoc('content', 'mediaLibrary'), { items: next }); }
+      catch (e) { showToast('Media save failed (মোট সাইজ বেশি): ' + (e.message || e)); return false; }
+    }
+    showToast('Media library saved!');
+    return true;
+  };
+
+  const resetAllContent = async () => {
+    setProfile(DEFAULT_PROFILE); setCapabilities(DEFAULT_CAPABILITIES);
+    setChapters(DEFAULT_DXN_CHAPTERS); setProducts(DEFAULT_PRODUCTS);
+    setMeetingSettings(DEFAULT_MEETING_SETTINGS); setSite(DEFAULT_SITE);
+    if (user && db) {
+      try {
+        await setDoc(getPublicDoc('settings', 'profile'), DEFAULT_PROFILE);
+        await setDoc(getPublicDoc('settings', 'meetingSettings'), DEFAULT_MEETING_SETTINGS);
+        await setDoc(getPublicDoc('content', 'dxnArticle'), { chapters: DEFAULT_DXN_CHAPTERS });
+        await setDoc(getPublicDoc('content', 'productsList'), { items: DEFAULT_PRODUCTS });
+        await setDoc(getPublicDoc('content', 'skillsList'), { items: DEFAULT_CAPABILITIES });
+        await setDoc(getPublicDoc('content', 'siteContent'), { data: DEFAULT_SITE });
+      } catch (e) { showToast('Reset failed: ' + (e.message || e)); return; }
+    }
+    await logActivity('Reset site content to defaults');
+    showToast('Reset to defaults done!');
+  };
+
+  const importAllContent = async (data) => {
+    if (data.profile) await saveProfileData({ ...DEFAULT_PROFILE, ...data.profile });
+    if (data.capabilities) await saveCapabilities(data.capabilities);
+    if (data.chapters) await saveChapters(data.chapters, true);
+    if (data.products) await saveProducts(data.products);
+    if (data.meetingSettings) await saveMeetingSettings(data.meetingSettings);
+    if (data.site) await saveSite(mergeSite(data.site));
+    if (data.media) await saveMedia(data.media);
+    showToast('Import complete!');
+  };
+
   const updateMeetingStatus = async (id, status) => {
     setMeetings((prev) => prev.map((m) => (m.id === id ? { ...m, status } : m)));
     if (user && db) {
@@ -3098,11 +3418,11 @@ export default function App() {
   const renderPage = () => {
     switch (route) {
       case '/about':
-        return <AboutPage profile={profile} capabilities={capabilities} navigate={navigate} />;
+        return <AboutPage profile={profile} capabilities={capabilities} navigate={navigate} site={site} />;
       case '/dxn-guide':
-        return <DxnGuidePage profile={profile} chapters={chapters} products={products} navigate={navigate} onCopy={handleCopy} />;
+        return <DxnGuidePage profile={profile} chapters={chapters} products={products} navigate={navigate} onCopy={handleCopy} site={site} />;
       case '/meeting':
-        return <MeetingPage profile={profile} meetingSettings={meetingSettings} meetings={meetings} onBookMeeting={handleBookMeeting} />;
+        return <MeetingPage profile={profile} meetingSettings={meetingSettings} meetings={meetings} onBookMeeting={handleBookMeeting} site={site} />;
       case '/admin/login':
         return <AdminLoginPage onAdminSuccess={(em) => { setAdminEmail(em); navigate('/admin'); }} navigate={navigate} showToast={showToast} />;
       case '/admin':
@@ -3114,7 +3434,14 @@ export default function App() {
             profile={profile}
             setProfileData={saveProfileData}
             capabilities={capabilities}
-            saveCapabilities={setCapabilities}
+            saveCapabilities={saveCapabilities}
+            site={site}
+            saveSite={saveSite}
+            media={media}
+            saveMedia={saveMedia}
+            resetAllContent={resetAllContent}
+            importAllContent={importAllContent}
+            exportData={{ profile, capabilities, chapters, products, meetingSettings, site, media }}
             chapters={chapters}
             saveChapters={saveChapters}
             products={products}
@@ -3140,6 +3467,7 @@ export default function App() {
             onCopy={handleCopy}
             onSendMessage={handleSendMessage}
             contactRef={contactRef}
+            site={site}
           />
         );
     }
@@ -3151,20 +3479,24 @@ export default function App() {
     <div style={{ fontFamily: "'Noto Sans Bengali', 'Inter', sans-serif" }} className="min-h-screen bg-[#0e0f15] text-white antialiased selection:bg-[#7c56e8] selection:text-white">
       <style>{`
         h1, h2, h3, h4 { font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; }
+        .bg-\\[\\#7c56e8\\] { background-color: var(--ofb-accent, #7c56e8) !important; }
+        .text-\\[\\#7c56e8\\] { color: var(--ofb-accent, #7c56e8) !important; }
+        .border-\\[\\#7c56e8\\] { border-color: var(--ofb-accent, #7c56e8) !important; }
+        .selection\\:bg-\\[\\#7c56e8\\]::selection { background-color: var(--ofb-accent, #7c56e8) !important; }
       `}</style>
 
-      <Navbar route={route} navigate={navigate} profile={profile} scrollToContact={scrollToContact} />
+      <Navbar route={route} navigate={navigate} profile={profile} scrollToContact={scrollToContact} texts={site.texts} />
 
       <main>{renderPage()}</main>
 
       {!isAdminRoute && (
         <>
           <FloatingActionDock profile={profile} navigate={navigate} />
-          <Footer profile={profile} navigate={navigate} openPolicy={setPolicyModal} />
+          <Footer profile={profile} navigate={navigate} openPolicy={setPolicyModal} texts={site.texts} />
         </>
       )}
 
-      <PolicyModal type={policyModal} onClose={() => setPolicyModal(null)} />
+      <PolicyModal type={policyModal} onClose={() => setPolicyModal(null)} texts={site.texts} />
 
       {toast && (
         <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-[#161822] border border-[#D7BD91]/40 text-white text-xs font-semibold shadow-2xl flex items-center gap-2">

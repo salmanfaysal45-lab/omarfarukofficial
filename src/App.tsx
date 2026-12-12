@@ -1199,6 +1199,16 @@ function CertificatesSection() {
         <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3">Certificates & Licences</h2>
         <p className="text-sm text-[#A7A9B4] mt-3 max-w-2xl mx-auto leading-relaxed">DXN-এর অফিশিয়াল সার্টিফিকেট, লাইসেন্স ও আন্তর্জাতিক স্বীকৃতি — যাচাই করে দেখুন, তারপর সিদ্ধান্ত নিন। ছবিতে click করলে বড় করে দেখা যাবে।</p>
       </div>
+      <a href="/certs/id-card.jpg" target="_blank" rel="noopener noreferrer" className="group block max-w-3xl mx-auto mb-8 rounded-3xl bg-[#161822] border border-[#D7BD91]/40 hover:border-[#D7BD91] transition overflow-hidden shadow-2xl">
+        <div className="bg-[#0e0f15] p-3 sm:p-4">
+          <img src="/certs/id-card.jpg" alt="DXN Member ID Card — Mohammad Omar Farooq" className="w-full rounded-2xl group-hover:scale-[1.01] transition duration-300" />
+        </div>
+        <div className="p-5 text-center">
+          <div className="flex items-center justify-center gap-2 text-[#D7BD91]"><ShieldCheck className="w-5 h-5" /><span className="text-xs font-bold tracking-widest uppercase">Verified DXN Member</span></div>
+          <div className="font-bold text-lg text-white mt-2">DXN Member ID Card</div>
+          <div className="text-sm text-[#A7A9B4] mt-1">Mohammad Omar Farooq · DXN ID: 829004420 · Daehsan (Bangladesh) Pvt. Ltd.</div>
+        </div>
+      </a>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {CERTIFICATES.map((c) => (
           <a key={c.src} href={c.src} target="_blank" rel="noopener noreferrer" className="group rounded-2xl bg-[#161822] border border-white/[0.08] hover:border-[#D7BD91]/50 transition overflow-hidden">

@@ -459,7 +459,7 @@ const DEFAULT_SITE = {
   meetingTypes: MEETING_TYPES,
   contactTopics: ['DXN পরিচিতি', 'পণ্য সম্পর্কে তথ্য', 'রেজিস্ট্রেশন সহায়তা', 'টিম গাইডলাইন', 'সাধারণ জিজ্ঞাসা'],
   texts: {
-    navHome: 'হোম', navAbout: 'পরিচিতি ও নেতৃত্ব', navGuide: 'DXN গাইড', navMeeting: 'মিটিং', navContact: 'যোগাযোগ',
+    navHome: 'Home', navAbout: 'About & Leadership', navGuide: 'DXN Guide', navMeeting: 'Meeting', navContact: 'Contact',
     navBookMeeting: 'Book a Meeting', navWhatsapp: 'WhatsApp', navRegistration: 'DXN Registration',
     heroCtaRegister: 'DXN-এ রেজিস্ট্রেশন করুন', heroCtaMeeting: 'একটি মিটিং বুক করুন', heroCtaWhatsapp: 'WhatsApp-এ কথা বলুন', heroCtaAbout: 'আমার সম্পর্কে জানুন',
     introEyebrow: 'PERSONAL BRAND',
@@ -1009,7 +1009,7 @@ function Navbar({ route, navigate, profile, scrollToContact, texts = DEFAULT_SIT
             onClick={() => document.getElementById('certificates')?.scrollIntoView({ behavior: 'smooth' })}
             className="px-4 py-2 rounded-xl text-sm font-semibold text-[#D7BD91] border border-[#D7BD91]/25 bg-[#161822] hover:text-white hover:border-[#7c56e8]/60 hover:bg-[#1e1a33] transition"
           >
-            সার্টিফিকেট
+            Certificates
           </button>
         </nav>
 
@@ -1078,14 +1078,14 @@ function Navbar({ route, navigate, profile, scrollToContact, texts = DEFAULT_SIT
             onClick={() => { scrollToContact(); setMobileOpen(false); }}
             className="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#D7BD91] border border-[#D7BD91]/25 bg-[#161822]"
           >
-            {texts.navContact} (Contact)
+            {texts.navContact}
           </button>
           <button
             type="button"
             onClick={() => { setMobileOpen(false); setTimeout(() => document.getElementById('certificates')?.scrollIntoView({ behavior: 'smooth' }), 50); }}
             className="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#D7BD91] border border-[#D7BD91]/25 bg-[#161822]"
           >
-            সার্টিফিকেট (Certificates)
+            Certificates
           </button>
           <div className="pt-3 grid grid-cols-1 gap-2 border-t border-white/10">
             <a

@@ -142,26 +142,12 @@ const DEFAULT_CAPABILITIES = [
   { id: 'c2', num: '02', en: 'Team Building', bn: 'টিম বিল্ডিং', category: 'Team Management', desc: 'সমান মানসিকতা ও শেখার আগ্রহী মানুষদের নিয়ে একটি সহযোগিতামূলক দল গঠন করা।' },
   { id: 'c3', num: '03', en: 'Mentorship', bn: 'মেন্টরশিপ ও দিকনির্দেশনা', category: 'Mentorship', desc: 'নতুন সদস্যদের প্রাথমিক সংশয় দূর করে সঠিক পথে এগোতে ব্যক্তিগত গাইডলাইন প্রদান।' },
   { id: 'c4', num: '04', en: 'Business Development', bn: 'ব্যবসায়িক উন্নয়ন', category: 'Business Development', desc: 'ডাইরেক্ট সেলিং কাঠামো বুঝে ধাপে ধাপে টেকসই ব্যবসায়িক কার্যক্রম সম্প্রসারণে সহায়তা।' },
-  { id: 'c5', num: '05', en: 'Strategic Planning', bn: 'কৌশলগত পরিকল্পনা', category: 'Business Development', desc: 'বাস্তবসম্মত সময়সূচি ও ধাপ নির্ধারণের মাধ্যমে কাজের ধারাবাহিকতা বজায় রাখা।' },
-  { id: 'c6', num: '06', en: 'Goal Setting', bn: 'লক্ষ্য নির্ধারণ', category: 'Personal Development', desc: 'ব্যক্তিগত সক্ষমতা অনুযায়ী স্পষ্ট, পরিমাপযোগ্য ও অর্জনযোগ্য লক্ষ্য ঠিক করতে সাহায্য করা।' },
-  { id: 'c7', num: '07', en: 'Communication', bn: 'কার্যকর যোগাযোগ', category: 'Communication', desc: 'স্পষ্ট, মার্জিত ও তথ্যনির্ভর আলোচনার মাধ্যমে যেকোনো বিষয় সহজে বোঝানো।' },
-  { id: 'c8', num: '08', en: 'Public Speaking', bn: 'পাবলিক স্পিকিং ও উপস্থাপনা', category: 'Communication', desc: 'সেশন, মিটিং ও টিম আলোচনায় আত্মবিশ্বাসের সঙ্গে তথ্য ও ধারণা উপস্থাপন করা।' },
-  { id: 'c9', num: '09', en: 'Relationship Management', bn: 'সম্পর্ক ব্যবস্থাপনা', category: 'Customer Relations', desc: 'টিম সদস্য ও আগ্রহী ব্যক্তিদের সঙ্গে দীর্ঘমেয়াদি আস্থা ও পেশাদার সম্পর্ক বজায় রাখা।' },
-  { id: 'c10', num: '10', en: 'Networking', bn: 'পেশাদার নেটওয়ার্কিং', category: 'Business Development', desc: 'সঠিক মানুষের সঙ্গে পরিচিত হওয়া এবং পারস্পরিক উপকারী যোগাযোগের সেতু তৈরি করা।' },
-  { id: 'c11', num: '11', en: 'Personal Branding', bn: 'পার্সোনাল ব্র্যান্ডিং', category: 'Personal Development', desc: 'সততা, জ্ঞান ও পেশাদারিত্বের মাধ্যমে নিজের একটি স্বতন্ত্র ও বিশ্বাসযোগ্য পরিচয় গড়ে তোলা।' },
-  { id: 'c12', num: '12', en: 'Customer Relationship Management', bn: 'কাস্টমার রিলেশনশিপ ম্যানেজমেন্ট', category: 'Customer Relations', desc: 'পণ্য ব্যবহারকারীদের অভিজ্ঞতা শোনা, সঠিক তথ্য দেওয়া এবং নিয়মিত খোঁজখবর রাখা।' },
-  { id: 'c13', num: '13', en: 'Problem Solving', bn: 'সমস্যা সমাধান', category: 'Leadership', desc: 'কাজের পথে আসা বাস্তব বাধাগুলো শান্তভাবে বিশ্লেষণ করে কার্যকর সমাধান খুঁজে বের করা।' },
-  { id: 'c14', num: '14', en: 'Conflict Resolution', bn: 'মতপার্থক্য নিরসন', category: 'Team Management', desc: 'টিমের ভেতরে যেকোনো ভুল বোঝাবুঝি নিরপেক্ষ ও শ্রদ্ধাশীল আলোচনার মাধ্যমে সমাধান করা।' },
-  { id: 'c15', num: '15', en: 'Team Motivation', bn: 'টিম অনুপ্রেরণা', category: 'Team Management', desc: 'ইতিবাচক মানসিকতা ও বাস্তব উদাহরণের মাধ্যমে সদস্যদের শেখা ও কাজে উৎসাহিত রাখা।' },
-  { id: 'c16', num: '16', en: 'Training & Knowledge Sharing', bn: 'প্রশিক্ষণ ও জ্ঞান বিনিময়', category: 'Mentorship', desc: 'নিয়মিত সেশন ও আলোচনার মাধ্যমে টিমের সবার সঙ্গে প্রয়োজনীয় জ্ঞান ভাগ করে নেওয়া।' },
-  { id: 'c17', num: '17', en: 'Product Knowledge Sharing', bn: 'পণ্য জ্ঞান প্রচার', category: 'Product Education', desc: 'DXN-এর পণ্যগুলোর ধরন, উপাদান ও অফিশিয়াল ব্যবহারবিধি নির্ভুলভাবে তুলে ধরা।' },
-  { id: 'c18', num: '18', en: 'New Member Onboarding', bn: 'নতুন সদস্য অনবোর্ডিং', category: 'Mentorship', desc: 'রেজিস্ট্রেশনের পর নতুন ডিস্ট্রিবিউটরকে প্রাথমিক ধাপ ও নিয়মাবলি সহজে বুঝিয়ে দেওয়া।' },
-  { id: 'c19', num: '19', en: 'Business Awareness', bn: 'ব্যবসায়িক সচেতনতা', category: 'Product Education', desc: 'নৈতিক ডাইরেক্ট সেলিং এবং ভ্রান্ত ধারণার মধ্যে পার্থক্য স্পষ্টভাবে তুলে ধরা।' },
-  { id: 'c20', num: '20', en: 'Community Building', bn: 'কমিউনিটি বিল্ডিং', category: 'Leadership', desc: 'শেখা, সহযোগিতা ও ইতিবাচক আলোচনার একটি স্বাস্থ্যকর কমিউনিটি গড়ে তোলা।' },
-  { id: 'c21', num: '21', en: 'Follow-up Management', bn: 'ফলো-আপ ব্যবস্থাপনা', category: 'Customer Relations', desc: 'আগ্রহী ব্যক্তি ও টিম সদস্যদের প্রশ্নের সময়মতো উত্তর ও ধারাবাহিক সহায়তা নিশ্চিত করা।' },
-  { id: 'c22', num: '22', en: 'Growth Mindset Development', bn: 'গ্রোথ মাইন্ডসেট উন্নয়ন', category: 'Personal Development', desc: 'ভুল থেকে শেখা এবং নিজেকে প্রতিদিন একটু একটু করে উন্নত করার মানসিকতা চর্চা করা।' },
-  { id: 'c23', num: '23', en: 'Collaboration & Coordination', bn: 'সহযোগিতা ও সমন্বয়', category: 'Team Management', desc: 'টিমের বিভিন্ন সদস্যের কাজের মধ্যে সুন্দর সমন্বয় ও পারস্পরিক সহায়তা নিশ্চিত করা।' },
-  { id: 'c24', num: '24', en: 'Professional Development Guidance', bn: 'পেশাদার দক্ষতা উন্নয়ন গাইডলাইন', category: 'Personal Development', desc: 'যোগাযোগ, সময় ব্যবস্থাপনা ও নেতৃত্বের গুণাবলি বিকাশে ধারাবাহিক নির্দেশনা প্রদান।' }
+  { id: 'c7', num: '05', en: 'Communication', bn: 'কার্যকর যোগাযোগ', category: 'Communication', desc: 'স্পষ্ট, মার্জিত ও তথ্যনির্ভর আলোচনার মাধ্যমে যেকোনো বিষয় সহজে বোঝানো।' },
+  { id: 'c8', num: '06', en: 'Public Speaking', bn: 'পাবলিক স্পিকিং ও উপস্থাপনা', category: 'Communication', desc: 'সেশন, মিটিং ও টিম আলোচনায় আত্মবিশ্বাসের সঙ্গে তথ্য ও ধারণা উপস্থাপন করা।' },
+  { id: 'c11', num: '07', en: 'Personal Branding', bn: 'পার্সোনাল ব্র্যান্ডিং', category: 'Personal Development', desc: 'সততা, জ্ঞান ও পেশাদারিত্বের মাধ্যমে নিজের একটি স্বতন্ত্র ও বিশ্বাসযোগ্য পরিচয় গড়ে তোলা।' },
+  { id: 'c15', num: '08', en: 'Team Motivation', bn: 'টিম অনুপ্রেরণা', category: 'Team Management', desc: 'ইতিবাচক মানসিকতা ও বাস্তব উদাহরণের মাধ্যমে সদস্যদের শেখা ও কাজে উৎসাহিত রাখা।' },
+  { id: 'c16', num: '09', en: 'Training & Knowledge Sharing', bn: 'প্রশিক্ষণ ও জ্ঞান বিনিময়', category: 'Mentorship', desc: 'নিয়মিত সেশন ও আলোচনার মাধ্যমে টিমের সবার সঙ্গে প্রয়োজনীয় জ্ঞান ভাগ করে নেওয়া।' },
+  { id: 'c17', num: '10', en: 'Product Knowledge Sharing', bn: 'পণ্য জ্ঞান প্রচার', category: 'Product Education', desc: 'DXN-এর পণ্যগুলোর ধরন, উপাদান ও অফিশিয়াল ব্যবহারবিধি নির্ভুলভাবে তুলে ধরা।' }
 ];
 
 const WHY_CONNECT_CARDS = [

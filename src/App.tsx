@@ -1202,8 +1202,8 @@ function CertificatesSection() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {CERTIFICATES.map((c) => (
           <a key={c.src} href={c.src} target="_blank" rel="noopener noreferrer" className="group rounded-2xl bg-[#161822] border border-white/[0.08] hover:border-[#D7BD91]/50 transition overflow-hidden">
-            <div className="h-56 bg-white flex items-center justify-center overflow-hidden">
-              <img src={c.src} alt={c.title} loading="lazy" className="max-h-full max-w-full object-contain group-hover:scale-[1.03] transition duration-300" />
+            <div className="h-56 bg-[#0e0f15] p-3 flex items-center justify-center overflow-hidden">
+              <img src={c.src} alt={c.title} loading="lazy" className="max-h-full max-w-full object-contain rounded-lg shadow-lg group-hover:scale-[1.03] transition duration-300" />
             </div>
             <div className="p-4">
               <div className="flex items-center gap-2 text-[#D7BD91]"><ShieldCheck className="w-4 h-4" /><span className="text-[11px] font-semibold tracking-wider uppercase">Verified</span></div>

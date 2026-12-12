@@ -449,7 +449,7 @@ const iconByName = (name) => ICON_MAP[name] || Sparkles;
 
 const DEFAULT_SITE = {
   accentColor: '#7c56e8',
-  heroBadges: [],
+  heroBadges: [{ id: 'hb1', value: '2 Years', label: 'Experience' }, { id: 'hb2', value: '20+', label: 'Members Joined' }, { id: 'hb3', value: '', label: 'Team Leader' }],
   identities: PROFESSIONAL_IDENTITIES.map(({ icon, ...rest }) => ({ ...rest, iconName: Object.keys(ICON_MAP).find((k) => ICON_MAP[k] === icon) || 'Award' })),
   whyConnect: WHY_CONNECT_CARDS.map(({ icon, ...rest }, i) => ({ id: 'wc' + (i + 1), ...rest, iconName: Object.keys(ICON_MAP).find((k) => ICON_MAP[k] === icon) || 'Sparkles' })),
   conversionSteps: CONVERSION_STEPS,

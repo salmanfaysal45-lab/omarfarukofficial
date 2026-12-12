@@ -49,7 +49,7 @@ const SPONSOR_CODE = '829004420';
 
 const DEFAULT_PROFILE = {
   fullName: 'Omar Faruk Bhuiya',
-  primaryTitle: 'DXN BRAND AMBASSADOR',
+  primaryTitle: 'DXN BRAND AMBASSADOR & DISTRIBUTOR PARTNER',
   location: 'Bangladesh',
   phone: '+8801622-635997',
   phoneHref: 'tel:+8801622635997',
@@ -62,9 +62,9 @@ const DEFAULT_PROFILE = {
   heroHeadlineBn: 'নেতৃত্ব, জ্ঞান ও সহযোগিতার মাধ্যমে নতুন সম্ভাবনার পথে।',
   heroSubheadingBn: 'DXN সম্পর্কে জানুন, পণ্য সম্পর্কে সচেতন হোন এবং একটি সহযোগিতামূলক টিমের সঙ্গে আপনার শেখা ও এগিয়ে যাওয়ার যাত্রা শুরু করুন।',
   introHeadlineBn: 'পরিচয়ের চেয়েও গুরুত্বপূর্ণ হলো কাজের ধরন, দৃষ্টিভঙ্গি ও মানুষের পাশে থাকার মানসিকতা।',
-  bioBn: 'আমি ওমর ফারুক ভূঁইয়া—বাংলাদেশ থেকে কাজ করা একজন DXN Brand Ambassador, ডিস্ট্রিবিউটর এবং টিম লিডার। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা। আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।',
-  seoTitle: 'Omar Faruk Bhuiya | DXN Brand Ambassador, Distributor & Team Leader in Bangladesh',
-  seoDescription: 'Official personal brand headquarters of Omar Faruk Bhuiya, DXN Brand Ambassador and Team Leader in Bangladesh. Learn about DXN, products, registration, and book a personal meeting.',
+  bioBn: 'আমি ওমর ফারুক ভূঁইয়া—বাংলাদেশ থেকে কাজ করা একজন DXN Brand Ambassador & Distributor Partner, ডিস্ট্রিবিউটর এবং টিম লিডার। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা। আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।',
+  seoTitle: 'Omar Faruk Bhuiya | DXN Brand Ambassador & Distributor Partner, Distributor & Team Leader in Bangladesh',
+  seoDescription: 'Official personal brand headquarters of Omar Faruk Bhuiya, DXN Brand Ambassador & Distributor Partner and Team Leader in Bangladesh. Learn about DXN, products, registration, and book a personal meeting.',
   canonicalUrl: 'https://omarfarukbhuiya.com',
   email: 'official.omarfaruk.dxn@gmail.com',
   address: 'Bangladesh',
@@ -75,7 +75,7 @@ const DEFAULT_PROFILE = {
 const PROFESSIONAL_IDENTITIES = [
   {
     id: 'ambassador',
-    en: 'DXN Brand Ambassador',
+    en: 'DXN Brand Ambassador & Distributor Partner',
     bn: 'DXN অ্যাম্বাসেডর',
     icon: Award,
     desc: 'DXN-এর পণ্য সচেতনতা, নৈতিক ডাইরেক্ট সেলিং এবং পেশাদার ব্র্যান্ড প্রতিনিধিত্বের মাধ্যমে সঠিক তথ্য সবার কাছে পৌঁছে দেওয়া।'
@@ -398,7 +398,7 @@ const DEFAULT_DXN_CHAPTERS = [
 
 const GUIDE_FAQS = [
   { q: 'DXN কী?', a: 'DXN হলো ১৯৯৩ সালে মালয়েশিয়ায় প্রতিষ্ঠিত একটি আন্তর্জাতিক ডাইরেক্ট সেলিং কোম্পানি, যা মূলত গ্যানোডার্মা-ভিত্তিক ওয়েলনেস, কফি, পানীয় এবং পার্সোনাল কেয়ার পণ্যের জন্য পরিচিত।' },
-  { q: 'DXN Brand Ambassador বলতে কী বোঝায়?', a: 'এখানে DXN Brand Ambassador হিসেবে ওমর ফারুক ভূঁইয়ার ব্যক্তিগত পেশাদার পরিচয়কে বোঝানো হয়েছে, যার মাধ্যমে তিনি DXN পণ্য সচেতনতা, নৈতিক ডাইরেক্ট সেলিং এবং নতুন সদস্যদের গাইডলাইন প্রদান করেন।' },
+  { q: 'DXN Brand Ambassador & Distributor Partner বলতে কী বোঝায়?', a: 'এখানে DXN Brand Ambassador & Distributor Partner হিসেবে ওমর ফারুক ভূঁইয়ার ব্যক্তিগত পেশাদার পরিচয়কে বোঝানো হয়েছে, যার মাধ্যমে তিনি DXN পণ্য সচেতনতা, নৈতিক ডাইরেক্ট সেলিং এবং নতুন সদস্যদের গাইডলাইন প্রদান করেন।' },
   { q: 'DXN-এর প্রতিষ্ঠাতা কে?', a: 'DXN-এর প্রতিষ্ঠাতা হলেন দাতুক লিম সিও জিন (Datuk Lim Siow Jin), যিনি ১৯৯৩ সালে মালয়েশিয়ায় এটি প্রতিষ্ঠা করেন।' },
   { q: 'DXN পণ্য কি কোনো রোগের ওষুধ?', a: 'না। DXN-এর কোনো পণ্যই কোনো রোগ নিরাময়, চিকিৎসা বা প্রতিরোধের ওষুধ নয়। এগুলো দৈনন্দিন ব্যবহার্য পণ্য ও ফুড সাপ্লিমেন্ট। যেকোনো রোগের জন্য চিকিৎসকের পরামর্শ নেওয়া জরুরি।' },
   { q: 'গ্যানোডার্মা কী?', a: 'Ganoderma lucidum হলো এক ধরনের মাশরুম, যা ঐতিহ্যগতভাবে লিঙ্গঝি বা রেইশি নামে পরিচিত এবং বিভিন্ন ওয়েলনেস ও পানীয় পণ্যে উপাদান হিসেবে ব্যবহৃত হয়।' },
@@ -3133,9 +3133,9 @@ export default function App() {
   useEffect(() => {
     const titles = {
       '/': profile.seoTitle,
-      '/about': `About & Leadership | ${profile.fullName} — DXN Brand Ambassador`,
+      '/about': `About & Leadership | ${profile.fullName} — DXN Brand Ambassador & Distributor Partner`,
       '/dxn-guide': `DXN কী? সম্পূর্ণ বাংলা গাইড | ${profile.fullName}`,
-      '/meeting': `Book a Meeting | ${profile.fullName} — DXN Brand Ambassador`,
+      '/meeting': `Book a Meeting | ${profile.fullName} — DXN Brand Ambassador & Distributor Partner`,
       '/admin/login': `Admin Login | ${profile.fullName}`,
       '/admin': `Admin Dashboard | ${profile.fullName}`
     };

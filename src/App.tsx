@@ -47,6 +47,18 @@ const getPublicDoc = (colName, docId) => (db ? doc(db, 'artifacts', appId, 'publ
 const OFFICIAL_REG_URL = 'https://eworld.dxn2u.com/auth/register/distributor/?sponsor_code=829004420';
 const SPONSOR_CODE = '829004420';
 
+
+const BrandIcon = ({ path, className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true"><path d={path} /></svg>
+);
+const BRAND_PATHS = {
+  whatsapp: 'M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2m0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.97 3.86',
+  facebook: 'M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07',
+  messenger: 'M12 0C5.24 0 .29 4.95.29 11.03c0 3.47 1.43 6.57 3.72 8.72.19.18.31.43.31.7l.05 2.18c.02.57.61.94 1.13.71l2.43-1.07c.18-.08.38-.09.57-.03.98.3 2.01.46 3.08.46 6.76 0 11.71-4.95 11.71-11.03C23.29 4.95 18.76 0 12 0m6.52 8.37l-3.22 5.11c-.42.66-1.29.84-1.94.4l-2.56-1.92a.6.6 0 0 0-.72 0l-3.46 2.63c-.46.35-1.06-.2-.78-.72l3.22-5.11c.42-.66 1.29-.84 1.94-.4l2.56 1.92c.21.16.5.16.72 0l3.46-2.63c.46-.35 1.06.2.78.72',
+  instagram: 'M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0m0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84M12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4m7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0',
+  tiktok: 'M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2.31-2.84v-3.5a6.37 6.37 0 1 0 5.76 6.33V8.75a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.18'
+};
+
 const DEFAULT_PROFILE = {
   fullName: 'Omar Faruk Bhuiya',
   primaryTitle: 'DXN BRAND AMBASSADOR & DISTRIBUTOR PARTNER',
@@ -56,6 +68,7 @@ const DEFAULT_PROFILE = {
   whatsappUrl: 'https://wa.me/8801622635997',
   facebookUrl: 'https://www.facebook.com/omar.faruk.bhuiyan.2',
   instagramUrl: 'https://www.instagram.com/omar_faruk_bhuiyan_07/',
+  tiktokUrl: 'https://www.tiktok.com/@omar_faruk_bhuiyan_22',
   messengerUrl: 'https://m.me/omar.faruk.bhuiyan.2',
   registrationUrl: OFFICIAL_REG_URL,
   sponsorCode: SPONSOR_CODE,
@@ -1169,11 +1182,12 @@ function Footer({ profile, navigate, openPolicy, texts = DEFAULT_SITE.texts }) {
               {texts.footerQuote}
             </p>
             <div className="flex flex-wrap gap-2.5 pt-2">
-              <a href={profile.whatsappUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium text-[#D7BD91] transition">WhatsApp</a>
-              <a href={profile.facebookUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium transition">Facebook</a>
-              <a href={profile.messengerUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium transition">Messenger</a>
-              <a href={profile.instagramUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium transition">Instagram</a>
-              <a href={`mailto:${profile.email}`} className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium transition">Email</a>
+              <a href={profile.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#25D366]/60 border border-white/[0.08] text-xs font-medium text-[#25D366] transition"><BrandIcon path={BRAND_PATHS.whatsapp} />WhatsApp</a>
+              <a href={profile.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#1877F2]/60 border border-white/[0.08] text-xs font-medium text-[#4da3ff] transition"><BrandIcon path={BRAND_PATHS.facebook} />Facebook</a>
+              <a href={profile.messengerUrl} target="_blank" rel="noopener noreferrer" aria-label="Messenger" className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#a033ff]/60 border border-white/[0.08] text-xs font-medium text-[#c77dff] transition"><BrandIcon path={BRAND_PATHS.messenger} />Messenger</a>
+              <a href={profile.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#E1306C]/60 border border-white/[0.08] text-xs font-medium text-[#ff5c8a] transition"><BrandIcon path={BRAND_PATHS.instagram} />Instagram</a>
+              <a href={profile.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#161822] hover:border-white/50 border border-white/[0.08] text-xs font-medium text-white transition"><BrandIcon path={BRAND_PATHS.tiktok} />TikTok</a>
+              <a href={`mailto:${profile.email}`} aria-label="Email" className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/60 border border-white/[0.08] text-xs font-medium text-[#D7BD91] transition"><Mail className="w-4 h-4" />Email</a>
             </div>
           </div>
 
@@ -1643,6 +1657,13 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-[#A7A9B4]">Instagram</div>
                     <div className="font-semibold text-sm text-white">@omar_faruk_bhuiyan_07</div>
+                  </div>
+                </a>
+                <a href={profile.tiktokUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3.5 p-4 rounded-2xl bg-[#161822] border border-white/[0.08] hover:border-white/40 transition">
+                  <BrandIcon path={BRAND_PATHS.tiktok} className="w-5 h-5 text-white" />
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#A7A9B4]">TikTok</div>
+                    <div className="font-semibold text-sm text-white">@omar_faruk_bhuiyan_22</div>
                   </div>
                 </a>
                 <a href={`mailto:${profile.email}`} className="flex items-center gap-3.5 p-4 rounded-2xl bg-[#161822] border border-white/[0.08] hover:border-[#D7BD91]/40 transition">

@@ -1018,6 +1018,13 @@ function Navbar({ route, navigate, profile, scrollToContact, texts = DEFAULT_SIT
           >
             {texts.navContact}
           </button>
+          <button
+            type="button"
+            onClick={() => document.getElementById('certificates')?.scrollIntoView({ behavior: 'smooth' })}
+            className="px-4 py-2 rounded-xl text-sm font-semibold text-[#D7BD91] border border-[#D7BD91]/25 bg-[#161822] hover:text-white hover:border-[#7c56e8]/60 hover:bg-[#1e1a33] transition"
+          >
+            সার্টিফিকেট
+          </button>
         </nav>
 
         <div className="hidden md:flex items-center gap-2.5">
@@ -1086,6 +1093,13 @@ function Navbar({ route, navigate, profile, scrollToContact, texts = DEFAULT_SIT
             className="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#D7BD91] border border-[#D7BD91]/25 bg-[#161822]"
           >
             {texts.navContact} (Contact)
+          </button>
+          <button
+            type="button"
+            onClick={() => { setMobileOpen(false); setTimeout(() => document.getElementById('certificates')?.scrollIntoView({ behavior: 'smooth' }), 50); }}
+            className="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#D7BD91] border border-[#D7BD91]/25 bg-[#161822]"
+          >
+            সার্টিফিকেট (Certificates)
           </button>
           <div className="pt-3 grid grid-cols-1 gap-2 border-t border-white/10">
             <a
@@ -1164,6 +1178,42 @@ function FloatingActionDock({ profile, navigate }) {
         </a>
       </div>
     </>
+  );
+}
+
+const CERTIFICATES = [
+  { src: '/certs/cert-6.jpg', title: 'Halal Certificate — Bangladesh Islamic Foundation', sub: 'DXN Bangladesh Industries Pvt. Ltd.' },
+  { src: '/certs/cert-5.jpg', title: 'কারখানা লাইসেন্স — বাংলাদেশ সরকার', sub: 'কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর, গাজীপুর' },
+  { src: '/certs/cert-7.jpg', title: 'ISO 14001:2015 Certificate', sub: 'DXN Bangladesh Industries Pvt. Ltd., Gazipur' },
+  { src: '/certs/cert-1.jpg', title: 'DSAM Certificate of Membership', sub: 'Direct Selling Association of Malaysia — DXN Marketing Sdn Bhd' },
+  { src: '/certs/cert-4.jpg', title: 'Lloyd\'s Register — ISO 14001:2015 Approval', sub: 'DXN Pharmaceutical Sdn. Bhd., Malaysia' },
+  { src: '/certs/cert-3.jpg', title: 'Best Direct Selling Company (Global)', sub: 'Domestic Trade Award APDN 2020, Malaysia' },
+  { src: '/certs/cert-2.jpg', title: 'International Award for Technology & Quality', sub: 'Trade Leaders\' Club, Geneva — DXN Pharmaceutical Sdn. Bhd.' }
+];
+
+function CertificatesSection() {
+  return (
+    <section id="certificates" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-24">
+      <div className="text-center mb-10">
+        <div className="text-xs font-semibold tracking-[0.24em] text-[#D7BD91] uppercase">Trust & Verification</div>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3">Certificates & Licences</h2>
+        <p className="text-sm text-[#A7A9B4] mt-3 max-w-2xl mx-auto leading-relaxed">DXN-এর অফিশিয়াল সার্টিফিকেট, লাইসেন্স ও আন্তর্জাতিক স্বীকৃতি — যাচাই করে দেখুন, তারপর সিদ্ধান্ত নিন। ছবিতে click করলে বড় করে দেখা যাবে।</p>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {CERTIFICATES.map((c) => (
+          <a key={c.src} href={c.src} target="_blank" rel="noopener noreferrer" className="group rounded-2xl bg-[#161822] border border-white/[0.08] hover:border-[#D7BD91]/50 transition overflow-hidden">
+            <div className="h-56 bg-white flex items-center justify-center overflow-hidden">
+              <img src={c.src} alt={c.title} loading="lazy" className="max-h-full max-w-full object-contain group-hover:scale-[1.03] transition duration-300" />
+            </div>
+            <div className="p-4">
+              <div className="flex items-center gap-2 text-[#D7BD91]"><ShieldCheck className="w-4 h-4" /><span className="text-[11px] font-semibold tracking-wider uppercase">Verified</span></div>
+              <div className="font-semibold text-sm text-white mt-1.5">{c.title}</div>
+              <div className="text-xs text-[#A7A9B4] mt-1">{c.sub}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -3531,6 +3581,7 @@ export default function App() {
       {!isAdminRoute && (
         <>
           <FloatingActionDock profile={profile} navigate={navigate} />
+          <CertificatesSection />
           <Footer profile={profile} navigate={navigate} openPolicy={setPolicyModal} texts={site.texts} />
         </>
       )}

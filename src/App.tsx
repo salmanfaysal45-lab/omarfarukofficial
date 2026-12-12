@@ -466,7 +466,7 @@ const DEFAULT_SITE = {
     introBody2: '{t.introBody2}',
     introCta1: 'Leadership Philosophy দেখুন', introCta2: 'DXN সম্পর্কে জানুন',
     rolesEyebrow: 'PROFESSIONAL ROLES', rolesHeading: 'পেশাদার পরিচয় ও কাজের ক্ষেত্র',
-    capsEyebrow: 'LEADERSHIP EXPERTISE • 24 CAPABILITIES', capsHeading: 'নেতৃত্ব, মেন্টরশিপ ও ব্যবসায়িক দক্ষতা',
+    capsEyebrow: 'LEADERSHIP EXPERTISE • 10 CAPABILITIES', capsHeading: 'নেতৃত্ব, মেন্টরশিপ ও ব্যবসায়িক দক্ষতা',
     whyEyebrow: 'TRUST & MENTORSHIP', whyHeading: 'কেন ওমর ফারুক ভূঁইয়ানের সঙ্গে যুক্ত হবেন?',
     whySub: '{t.whySub}',
     guideEyebrow: 'DXN KNOWLEDGE RESOURCE',
@@ -1470,7 +1470,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
         </div>
       </section>
 
-      {/* D. LEADERSHIP EXPERTISE — ALL 24 CAPABILITIES */}
+      {/* D. LEADERSHIP EXPERTISE — ALL 10 CAPABILITIES */}
       <section className="py-20 sm:py-24 border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -1873,7 +1873,7 @@ function AboutPage({ profile, capabilities, navigate, site = DEFAULT_SITE }) {
         </div>
       </section>
 
-      {/* C. CATEGORIZED 24 CAPABILITIES + 3D NETWORK */}
+      {/* C. CATEGORIZED 10 CAPABILITIES + 3D NETWORK */}
       <section className="py-20 sm:py-24 border-b border-white/[0.06] relative overflow-hidden">
         <Network3DCanvas className="absolute inset-0 opacity-25" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

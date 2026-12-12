@@ -2846,7 +2846,7 @@ const lsSave = (key, value) => {
 };
 
 export default function App() {
-  const [route, setRoute] = useState('/');
+  const [route, setRoute] = useState(() => (typeof window !== 'undefined' && window.location.pathname !== '/' ? window.location.pathname : '/'));
   const [user, setUser] = useState(null);
   const [adminEmail, setAdminEmail] = useState(null);
   const [policyModal, setPolicyModal] = useState(null);

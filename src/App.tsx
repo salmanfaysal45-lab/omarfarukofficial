@@ -63,7 +63,7 @@ const DEFAULT_PROFILE = {
   heroSubheadingBn: 'DXN সম্পর্কে জানুন, পণ্য সম্পর্কে সচেতন হোন এবং একটি সহযোগিতামূলক টিমের সঙ্গে আপনার শেখা ও এগিয়ে যাওয়ার যাত্রা শুরু করুন।',
   introHeadlineBn: 'পরিচয়ের চেয়েও গুরুত্বপূর্ণ হলো কাজের ধরন, দৃষ্টিভঙ্গি ও মানুষের পাশে থাকার মানসিকতা।',
   bioBn: 'আমি ওমর ফারুক ভূঁইয়া—বাংলাদেশ থেকে কাজ করা একজন DXN Brand Ambassador & Distributor Partner, ডিস্ট্রিবিউটর এবং টিম লিডার। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা। আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।',
-  seoTitle: 'Omar Faruk Bhuiya | DXN Brand Ambassador & Distributor Partner, Distributor & Team Leader in Bangladesh',
+  seoTitle: 'Omar Faruk Bhuiya | DXN Brand Ambassador & Distributor Partner & Team Leader in Bangladesh',
   seoDescription: 'Official personal brand headquarters of Omar Faruk Bhuiya, DXN Brand Ambassador & Distributor Partner and Team Leader in Bangladesh. Learn about DXN, products, registration, and book a personal meeting.',
   canonicalUrl: 'https://omarfarukbhuiya.com',
   email: 'official.omarfaruk.dxn@gmail.com',
@@ -76,7 +76,7 @@ const PROFESSIONAL_IDENTITIES = [
   {
     id: 'ambassador',
     en: 'DXN Brand Ambassador & Distributor Partner',
-    bn: 'DXN অ্যাম্বাসেডর',
+    bn: 'DXN ব্র্যান্ড অ্যাম্বাসেডর ও ডিস্ট্রিবিউটর পার্টনার',
     icon: Award,
     desc: 'DXN-এর পণ্য সচেতনতা, নৈতিক ডাইরেক্ট সেলিং এবং পেশাদার ব্র্যান্ড প্রতিনিধিত্বের মাধ্যমে সঠিক তথ্য সবার কাছে পৌঁছে দেওয়া।'
   },
@@ -500,7 +500,7 @@ const DEFAULT_SITE = {
     meetingEyebrow: 'TIMEZONE: ASIA/DHAKA (BST, UTC+6)', meetingHeading: 'চলুন সরাসরি কথা বলি',
     footerQuote: '“নেতৃত্বের পরিচয় কথায় নয়, মানুষের সঙ্গে কাজের মাধ্যমে। জ্ঞান, সহযোগিতা এবং দায়িত্বশীলতার সঙ্গে এগিয়ে চলার একটি যাত্রা।”',
     footerNavHeading: 'Navigation', footerContactHeading: 'Direct Contact',
-    footerCopyright: 'Independent DXN Distributor & Ambassador Platform.',
+    footerCopyright: 'Independent DXN Brand Ambassador & Distributor Partner Platform.',
     privacyTitle: 'Privacy Policy (গোপনীয়তা নীতিমালা)',
     privacyBody: 'এই ওয়েবসাইটটি ওমর ফারুক ভূঁইয়ার ব্যক্তিগত ব্র্যান্ডিং ও তথ্যভিত্তিক প্ল্যাটফর্ম। মিটিং বুকিং বা যোগাযোগ ফর্মের মাধ্যমে আপনি যে নাম, ফোন নম্বর, ইমেইল বা বার্তা প্রদান করেন, তা শুধুমাত্র আপনার অনুরোধের উত্তর দেওয়া এবং মিটিং সমন্বয়ের জন্য ব্যবহৃত হয়।\n\nআমরা কখনোই আপনার DXN অ্যাকাউন্টের পাসওয়ার্ড, ব্যাংক তথ্য বা অপ্রয়োজনীয় সংবেদনশীল তথ্য সংগ্রহ করি না। আপনার তথ্য কোনো তৃতীয় পক্ষের কাছে বিক্রয় করা হয় না।\n\nঅফিশিয়াল DXN ডিস্ট্রিবিউটর রেজিস্ট্রেশন সরাসরি DXN-এর অফিশিয়াল পোর্টাল (eworld.dxn2u.com)-এ সম্পন্ন হয় এবং সেখানে DXN-এর নিজস্ব গোপনীয়তা নীতিমালা প্রযোজ্য।',
     termsTitle: 'Terms of Use & Ethical Disclaimer',

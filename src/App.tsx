@@ -55,6 +55,7 @@ const DEFAULT_PROFILE = {
   phoneHref: 'tel:+8801622635997',
   whatsappUrl: 'https://wa.me/8801622635997',
   facebookUrl: 'https://www.facebook.com/omar.faruk.bhuiyan.2',
+  instagramUrl: 'https://www.instagram.com/omar_faruk_bhuiyan_07/',
   messengerUrl: 'https://m.me/omar.faruk.bhuiyan.2',
   registrationUrl: OFFICIAL_REG_URL,
   sponsorCode: SPONSOR_CODE,
@@ -1171,6 +1172,8 @@ function Footer({ profile, navigate, openPolicy, texts = DEFAULT_SITE.texts }) {
               <a href={profile.whatsappUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium text-[#D7BD91] transition">WhatsApp</a>
               <a href={profile.facebookUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium transition">Facebook</a>
               <a href={profile.messengerUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium transition">Messenger</a>
+              <a href={profile.instagramUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium transition">Instagram</a>
+              <a href={`mailto:${profile.email}`} className="px-3.5 py-2 rounded-xl bg-[#161822] hover:border-[#D7BD91]/40 border border-white/[0.08] text-xs font-medium transition">Email</a>
             </div>
           </div>
 
@@ -1633,6 +1636,20 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-[#A7A9B4]">Facebook Profile</div>
                     <div className="font-semibold text-sm text-white">{(profile.facebookUrl || '').replace('https://www.', '').replace('https://', '')}</div>
+                  </div>
+                </a>
+                <a href={profile.instagramUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3.5 p-4 rounded-2xl bg-[#161822] border border-white/[0.08] hover:border-[#D7BD91]/40 transition">
+                  <Globe className="w-5 h-5 text-[#D7BD91]" />
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#A7A9B4]">Instagram</div>
+                    <div className="font-semibold text-sm text-white">@omar_faruk_bhuiyan_07</div>
+                  </div>
+                </a>
+                <a href={`mailto:${profile.email}`} className="flex items-center gap-3.5 p-4 rounded-2xl bg-[#161822] border border-white/[0.08] hover:border-[#D7BD91]/40 transition">
+                  <Mail className="w-5 h-5 text-[#D7BD91]" />
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#A7A9B4]">Email</div>
+                    <div className="font-semibold text-sm text-white">{profile.email}</div>
                   </div>
                 </a>
               </div>

@@ -1059,7 +1059,7 @@ function Navbar({ route, navigate, profile, scrollToContact, texts = DEFAULT_SIT
               type="button"
               onClick={() => { navigate(item.id); setMobileOpen(false); }}
               className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center justify-between ${
-                route === item.id ? 'bg-[#1b1d28] text-white border border-[#D7BD91]/35' : 'text-[#A7A9B4] hover:bg-white/5'
+                route === item.id ? 'text-white border border-[#7c56e8] bg-gradient-to-r from-[#7c56e8] to-[#5b3df0]' : 'text-[#D7BD91] border border-[#D7BD91]/25 bg-[#161822]'
               }`}
             >
               <span>{item.label}</span>
@@ -1069,7 +1069,7 @@ function Navbar({ route, navigate, profile, scrollToContact, texts = DEFAULT_SIT
           <button
             type="button"
             onClick={() => { scrollToContact(); setMobileOpen(false); }}
-            className="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-[#A7A9B4] hover:bg-white/5"
+            className="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#D7BD91] border border-[#D7BD91]/25 bg-[#161822]"
           >
             {texts.navContact} (Contact)
           </button>

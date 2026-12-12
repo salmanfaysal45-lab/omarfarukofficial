@@ -60,15 +60,15 @@ const DEFAULT_PROFILE = {
   sponsorCode: SPONSOR_CODE,
   portraitUrl: '/photo-hero.jpg',
   heroHeadlineBn: 'নেতৃত্ব, জ্ঞান ও সহযোগিতার মাধ্যমে নতুন সম্ভাবনার পথে।',
-  heroSubheadingBn: 'DXN সম্পর্কে জানুন, পণ্য সম্পর্কে সচেতন হোন এবং একটি সহযোগিতামূলক টিমের সঙ্গে আপনার শেখা ও এগিয়ে যাওয়ার যাত্রা শুরু করুন।',
+  heroSubheadingBn: '২ বছরের অভিজ্ঞতা ও ১৫+ সদস্যের টিম নিয়ে DXN সম্পর্কে জানুন, পণ্য সম্পর্কে সচেতন হোন এবং একটি সহযোগিতামূলক টিমের সঙ্গে আপনার শেখা ও এগিয়ে যাওয়ার যাত্রা শুরু করুন।',
   introHeadlineBn: 'পরিচয়ের চেয়েও গুরুত্বপূর্ণ হলো কাজের ধরন, দৃষ্টিভঙ্গি ও মানুষের পাশে থাকার মানসিকতা।',
-  bioBn: 'আমি ওমর ফারুক ভূঁইয়া—বাংলাদেশ থেকে কাজ করা একজন DXN Brand Ambassador & Distributor Partner, ডিস্ট্রিবিউটর এবং টিম লিডার। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা। আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।',
+  bioBn: 'আমি ওমর ফারুক ভূঁইয়া—বাংলাদেশ থেকে কাজ করা একজন DXN Brand Ambassador & Distributor Partner, ডিস্ট্রিবিউটর এবং টিম লিডার। ২ বছরের অভিজ্ঞতায় আমার টিমে ১৫+ সদস্য যুক্ত হয়েছেন। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা। আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।',
   seoTitle: 'Omar Faruk Bhuiya | DXN Brand Ambassador & Distributor Partner & Team Leader in Bangladesh',
   seoDescription: 'Official personal brand headquarters of Omar Faruk Bhuiya, DXN Brand Ambassador & Distributor Partner and Team Leader in Bangladesh. Learn about DXN, products, registration, and book a personal meeting.',
   canonicalUrl: 'https://omarfarukbhuiya.com',
   email: 'official.omarfaruk.dxn@gmail.com',
   address: 'Bangladesh',
-  portraitSubtitle: 'DXN Distributor • Team Leader • Business Mentor',
+  portraitSubtitle: '2 Years Experience • 15+ Team Members • Team Leader',
   monogram: 'OFB'
 };
 

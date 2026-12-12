@@ -68,7 +68,7 @@ const DEFAULT_PROFILE = {
   canonicalUrl: 'https://omarfarukbhuiya.com',
   email: 'official.omarfaruk.dxn@gmail.com',
   address: 'Bangladesh',
-  portraitSubtitle: '2 Years Experience • 20+ Team Members • Team Leader',
+  portraitSubtitle: 'DXN Distributor • Team Leader • Business Mentor',
   monogram: 'OFB'
 };
 

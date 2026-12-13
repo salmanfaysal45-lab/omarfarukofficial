@@ -73,8 +73,8 @@ const DEFAULT_PROFILE = {
   registrationUrl: OFFICIAL_REG_URL,
   sponsorCode: SPONSOR_CODE,
   portraitUrl: '/photo-hero.jpg',
-  heroHeadlineBn: 'নেতৃত্ব, জ্ঞান ও সহযোগিতার মাধ্যমে নতুন সম্ভাবনার পথে।',
-  heroSubheadingBn: '২ বছরের অভিজ্ঞতা ও ১০,০০০+ সদস্যের টিম নিয়ে DXN সম্পর্কে জানুন, পণ্য সম্পর্কে সচেতন হোন এবং একটি সহযোগিতামূলক টিমের সঙ্গে আপনার শেখা ও এগিয়ে যাওয়ার যাত্রা শুরু করুন।',
+  heroHeadlineBn: '',
+  heroSubheadingBn: '',
   introHeadlineBn: 'পরিচয়ের চেয়েও গুরুত্বপূর্ণ হলো কাজের ধরন, দৃষ্টিভঙ্গি ও মানুষের পাশে থাকার মানসিকতা।',
   bioBn: 'আমি ওমর ফারুক ভূঁইয়ান—বাংলাদেশ থেকে কাজ করা একজন DXN Brand Ambassador & Distributor Partner, ডিস্ট্রিবিউটর এবং টিম লিডার। ২ বছরের অভিজ্ঞতায় আমার টিমে ১০,০০০+ সদস্য যুক্ত হয়েছেন। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা। আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।',
   seoTitle: 'Omar Faruk Bhuiyan | DXN Brand Ambassador & Distributor Partner & Team Leader in Bangladesh',
@@ -95,13 +95,6 @@ const PROFESSIONAL_IDENTITIES = [
     desc: 'DXN-এর পণ্য সচেতনতা, নৈতিক ডাইরেক্ট সেলিং এবং পেশাদার ব্র্যান্ড প্রতিনিধিত্বের মাধ্যমে সঠিক তথ্য সবার কাছে পৌঁছে দেওয়া।'
   },
   {
-    id: 'leader',
-    en: 'Team Leader',
-    bn: 'টিম লিডার',
-    icon: Users,
-    desc: 'সদস্যদের সমন্বয়, পারস্পরিক শ্রদ্ধা এবং যৌথ শেখার পরিবেশ তৈরির মাধ্যমে একটি সুশৃঙ্খল টিম পরিচালনা করা।'
-  },
-  {
     id: 'mentor',
     en: 'Business Mentor',
     bn: 'বিজনেস মেন্টর',
@@ -114,13 +107,6 @@ const PROFESSIONAL_IDENTITIES = [
     bn: 'পণ্য জ্ঞান গাইড',
     icon: BookOpen,
     desc: 'DXN-এর বিভিন্ন ক্যাটাগরির পণ্য সম্পর্কে অফিশিয়াল ও যাচাইকৃত তথ্য সহজ বাংলায় উপস্থাপন করা।'
-  },
-  {
-    id: 'team-dev',
-    en: 'Team Development',
-    bn: 'টিম ডেভেলপমেন্ট গাইড',
-    icon: Layers,
-    desc: 'নিয়মিত আলোচনা, ফলো-আপ এবং দক্ষতা উন্নয়নের মাধ্যমে টিমের প্রতিটি সদস্যের ব্যক্তিগত অগ্রগতিতে পাশে থাকা।'
   },
   {
     id: 'relationship',
@@ -138,16 +124,11 @@ const CAPABILITY_ICONS = [
 ];
 
 const DEFAULT_CAPABILITIES = [
-  { id: 'c1', num: '01', en: 'Leadership & Team Management', bn: 'নেতৃত্ব ও টিম ব্যবস্থাপনা', category: 'Leadership', desc: 'টিমের লক্ষ্য নির্ধারণ, সমন্বয় এবং দায়িত্বশীল নেতৃত্বের মাধ্যমে সবার অংশগ্রহণ নিশ্চিত করা।' },
-  { id: 'c2', num: '02', en: 'Team Building', bn: 'টিম বিল্ডিং', category: 'Team Management', desc: 'সমান মানসিকতা ও শেখার আগ্রহী মানুষদের নিয়ে একটি সহযোগিতামূলক দল গঠন করা।' },
   { id: 'c3', num: '03', en: 'Mentorship', bn: 'মেন্টরশিপ ও দিকনির্দেশনা', category: 'Mentorship', desc: 'নতুন সদস্যদের প্রাথমিক সংশয় দূর করে সঠিক পথে এগোতে ব্যক্তিগত গাইডলাইন প্রদান।' },
   { id: 'c4', num: '04', en: 'Business Development', bn: 'ব্যবসায়িক উন্নয়ন', category: 'Business Development', desc: 'ডাইরেক্ট সেলিং কাঠামো বুঝে ধাপে ধাপে টেকসই ব্যবসায়িক কার্যক্রম সম্প্রসারণে সহায়তা।' },
   { id: 'c7', num: '05', en: 'Communication', bn: 'কার্যকর যোগাযোগ', category: 'Communication', desc: 'স্পষ্ট, মার্জিত ও তথ্যনির্ভর আলোচনার মাধ্যমে যেকোনো বিষয় সহজে বোঝানো।' },
   { id: 'c8', num: '06', en: 'Public Speaking', bn: 'পাবলিক স্পিকিং ও উপস্থাপনা', category: 'Communication', desc: 'সেশন, মিটিং ও টিম আলোচনায় আত্মবিশ্বাসের সঙ্গে তথ্য ও ধারণা উপস্থাপন করা।' },
   { id: 'c11', num: '07', en: 'Personal Branding', bn: 'পার্সোনাল ব্র্যান্ডিং', category: 'Personal Development', desc: 'সততা, জ্ঞান ও পেশাদারিত্বের মাধ্যমে নিজের একটি স্বতন্ত্র ও বিশ্বাসযোগ্য পরিচয় গড়ে তোলা।' },
-  { id: 'c15', num: '08', en: 'Team Motivation', bn: 'টিম অনুপ্রেরণা', category: 'Team Management', desc: 'ইতিবাচক মানসিকতা ও বাস্তব উদাহরণের মাধ্যমে সদস্যদের শেখা ও কাজে উৎসাহিত রাখা।' },
-  { id: 'c16', num: '09', en: 'Training & Knowledge Sharing', bn: 'প্রশিক্ষণ ও জ্ঞান বিনিময়', category: 'Mentorship', desc: 'নিয়মিত সেশন ও আলোচনার মাধ্যমে টিমের সবার সঙ্গে প্রয়োজনীয় জ্ঞান ভাগ করে নেওয়া।' },
-  { id: 'c17', num: '10', en: 'Product Knowledge Sharing', bn: 'পণ্য জ্ঞান প্রচার', category: 'Product Education', desc: 'DXN-এর পণ্যগুলোর ধরন, উপাদান ও অফিশিয়াল ব্যবহারবিধি নির্ভুলভাবে তুলে ধরা।' }
 ];
 
 const WHY_CONNECT_CARDS = [
@@ -466,7 +447,7 @@ const DEFAULT_SITE = {
     introBody2: '{t.introBody2}',
     introCta1: 'Leadership Philosophy দেখুন', introCta2: 'DXN সম্পর্কে জানুন',
     rolesEyebrow: 'PROFESSIONAL ROLES', rolesHeading: 'পেশাদার পরিচয় ও কাজের ক্ষেত্র',
-    capsEyebrow: 'LEADERSHIP EXPERTISE • 10 CAPABILITIES', capsHeading: 'নেতৃত্ব, মেন্টরশিপ ও ব্যবসায়িক দক্ষতা',
+    capsEyebrow: 'LEADERSHIP EXPERTISE • 5 CAPABILITIES', capsHeading: 'নেতৃত্ব, মেন্টরশিপ ও ব্যবসায়িক দক্ষতা',
     whyEyebrow: 'TRUST & MENTORSHIP', whyHeading: 'কেন ওমর ফারুক ভূঁইয়ানের সঙ্গে যুক্ত হবেন?',
     whySub: '{t.whySub}',
     guideEyebrow: 'DXN KNOWLEDGE RESOURCE',
@@ -510,6 +491,7 @@ const DEFAULT_SITE = {
 const mergeSite = (saved) => {
   if (!saved) return DEFAULT_SITE;
   const out = { ...DEFAULT_SITE, ...saved, texts: { ...DEFAULT_SITE.texts, ...(saved.texts || {}) } };
+  if (Array.isArray(out.identities)) out.identities = out.identities.filter((i) => i.id !== 'leader' && i.id !== 'team-dev' && i.en !== 'Team Leader' && i.en !== 'Team Development');
   return out;
 };
 
@@ -1611,53 +1593,6 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#161822] border border-[#D7BD91]/35 text-[#D7BD91] font-semibold text-sm hover:bg-[#D7BD91]/10 transition"
               >
                 <MessageSquare className="w-4 h-4" /> {t.consultCta3}
-              </a>
-            </div>
-          </LuxuryFrame>
-        </div>
-      </section>
-
-      {/* H. OFFICIAL REGISTRATION FUNNEL CTA */}
-      <section className="py-20 sm:py-24 border-b border-white/[0.06]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <LuxuryFrame innerClassName="p-8 sm:p-12 space-y-7">
-            <div className="space-y-3">
-              <EyebrowPill>{t.regEyebrow}</EyebrowPill>
-              <h2 className="text-2xl sm:text-4xl font-bold text-white">{t.regHeading}</h2>
-              <p className="text-sm sm:text-base text-[#A7A9B4] leading-[1.85]">
-                ডিস্ট্রিবিউটর রেজিস্ট্রেশনের মাধ্যমে আপনি DXN-এর অফিশিয়াল eWorld সিস্টেমে যুক্ত হতে পারবেন। সঠিক স্পন্সর কোড ব্যবহার করলে রেজিস্ট্রেশনের পর পণ্য পরিচিতি, ব্যবহারবিধি এবং টিম গাইডলাইনের ক্ষেত্রে নিয়মিত সহায়তা পাওয়া সহজ হয়।
-              </p>
-            </div>
-
-            {/* 6-Step Horizontal Conversion Journey Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-              {site.conversionSteps.map((s) => (
-                <div key={s.num} className="rounded-xl bg-[#0e0f15] border border-white/[0.08] p-3 text-center">
-                  <div className="font-mono text-[11px] text-[#D7BD91] font-bold">{s.num}</div>
-                  <div className="text-xs font-medium text-[#C5C7D2] mt-1">{s.label}</div>
-                </div>
-              ))}
-            </div>
-
-            <SponsorCodePanel code={profile.sponsorCode} registrationUrl={profile.registrationUrl} onCopy={onCopy} texts={t} />
-
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <a
-                href={profile.registrationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#7c56e8] hover:bg-[#8d6bf0] text-white font-semibold text-sm transition"
-                style={{ boxShadow: '0 8px 28px rgba(124, 86, 232, 0.42)' }}
-              >
-                {t.regCta1} <ArrowUpRight className="w-4 h-4" />
-              </a>
-              <a
-                href={profile.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-4 rounded-xl border border-[#D7BD91]/35 text-[#D7BD91] hover:bg-[#D7BD91]/10 font-semibold text-sm transition"
-              >
-                রেজিস্ট্রেশনে সাহায্য নিন (WhatsApp)
               </a>
             </div>
           </LuxuryFrame>
@@ -3178,8 +3113,8 @@ export default function App() {
   const [toast, setToast] = useState('');
   const contactRef = useRef(null);
 
-  const [profile, setProfile] = useState(() => (db ? DEFAULT_PROFILE : { ...DEFAULT_PROFILE, ...lsLoad('profile', {}) }));
-  const [capabilities, setCapabilities] = useState(() => (db ? DEFAULT_CAPABILITIES : lsLoad('capabilities', DEFAULT_CAPABILITIES)));
+  const [profile, setProfile] = useState(() => (db ? DEFAULT_PROFILE : { ...DEFAULT_PROFILE, ...lsLoad('profile', {}), heroHeadlineBn: '', heroSubheadingBn: '' }));
+  const [capabilities, setCapabilities] = useState(() => (db ? DEFAULT_CAPABILITIES : lsLoad('capabilities', DEFAULT_CAPABILITIES).filter((c) => !['c1','c2','c15','c16','c17'].includes(c.id))));
   const [site, setSite] = useState(() => mergeSite(db ? null : lsLoad('site', null)));
   const [media, setMedia] = useState(() => (db ? [] : lsLoad('media', [])));
   const [chapters, setChapters] = useState(() => (db ? DEFAULT_DXN_CHAPTERS : lsLoad('chapters', DEFAULT_DXN_CHAPTERS)));
@@ -3275,7 +3210,7 @@ export default function App() {
 
     sub('settings', (docs) => {
       const prof = docs.find((d) => d.id === 'profile');
-      if (prof) setProfile((prev) => ({ ...prev, ...prof }));
+      if (prof) setProfile((prev) => ({ ...prev, ...prof, heroHeadlineBn: '', heroSubheadingBn: '' }));
       const mSet = docs.find((d) => d.id === 'meetingSettings');
       if (mSet) setMeetingSettings((prev) => ({ ...prev, ...mSet }));
     });
@@ -3283,7 +3218,7 @@ export default function App() {
       const art = docs.find((d) => d.id === 'dxnArticle');
       if (art?.chapters?.length) setChapters(art.chapters);
       const sk = docs.find((d) => d.id === 'skillsList');
-      if (sk?.items?.length) setCapabilities(sk.items);
+      if (sk?.items?.length) setCapabilities(sk.items.filter((c) => !['c1','c2','c15','c16','c17'].includes(c.id)));
       const pr = docs.find((d) => d.id === 'productsList');
       if (pr?.items?.length) setProducts(pr.items);
       const sc = docs.find((d) => d.id === 'siteContent');

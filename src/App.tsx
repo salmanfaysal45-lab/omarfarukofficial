@@ -124,11 +124,11 @@ const CAPABILITY_ICONS = [
 ];
 
 const DEFAULT_CAPABILITIES = [
-  { id: 'c3', num: '03', en: 'Mentorship', bn: 'মেন্টরশিপ ও দিকনির্দেশনা', category: 'Mentorship', desc: 'নতুন সদস্যদের প্রাথমিক সংশয় দূর করে সঠিক পথে এগোতে ব্যক্তিগত গাইডলাইন প্রদান।' },
-  { id: 'c4', num: '04', en: 'Business Development', bn: 'ব্যবসায়িক উন্নয়ন', category: 'Business Development', desc: 'ডাইরেক্ট সেলিং কাঠামো বুঝে ধাপে ধাপে টেকসই ব্যবসায়িক কার্যক্রম সম্প্রসারণে সহায়তা।' },
-  { id: 'c7', num: '05', en: 'Communication', bn: 'কার্যকর যোগাযোগ', category: 'Communication', desc: 'স্পষ্ট, মার্জিত ও তথ্যনির্ভর আলোচনার মাধ্যমে যেকোনো বিষয় সহজে বোঝানো।' },
-  { id: 'c8', num: '06', en: 'Public Speaking', bn: 'পাবলিক স্পিকিং ও উপস্থাপনা', category: 'Communication', desc: 'সেশন, মিটিং ও টিম আলোচনায় আত্মবিশ্বাসের সঙ্গে তথ্য ও ধারণা উপস্থাপন করা।' },
-  { id: 'c11', num: '07', en: 'Personal Branding', bn: 'পার্সোনাল ব্র্যান্ডিং', category: 'Personal Development', desc: 'সততা, জ্ঞান ও পেশাদারিত্বের মাধ্যমে নিজের একটি স্বতন্ত্র ও বিশ্বাসযোগ্য পরিচয় গড়ে তোলা।' },
+  { id: 'c3', num: '01', en: 'Mentorship', bn: 'মেন্টরশিপ ও দিকনির্দেশনা', category: 'Mentorship', desc: 'নতুন সদস্যদের প্রাথমিক সংশয় দূর করে সঠিক পথে এগোতে ব্যক্তিগত গাইডলাইন প্রদান।' },
+  { id: 'c4', num: '02', en: 'Business Development', bn: 'ব্যবসায়িক উন্নয়ন', category: 'Business Development', desc: 'ডাইরেক্ট সেলিং কাঠামো বুঝে ধাপে ধাপে টেকসই ব্যবসায়িক কার্যক্রম সম্প্রসারণে সহায়তা।' },
+  { id: 'c7', num: '03', en: 'Communication', bn: 'কার্যকর যোগাযোগ', category: 'Communication', desc: 'স্পষ্ট, মার্জিত ও তথ্যনির্ভর আলোচনার মাধ্যমে যেকোনো বিষয় সহজে বোঝানো।' },
+  { id: 'c8', num: '04', en: 'Public Speaking', bn: 'পাবলিক স্পিকিং ও উপস্থাপনা', category: 'Communication', desc: 'সেশন, মিটিং ও টিম আলোচনায় আত্মবিশ্বাসের সঙ্গে তথ্য ও ধারণা উপস্থাপন করা।' },
+  { id: 'c11', num: '05', en: 'Personal Branding', bn: 'পার্সোনাল ব্র্যান্ডিং', category: 'Personal Development', desc: 'সততা, জ্ঞান ও পেশাদারিত্বের মাধ্যমে নিজের একটি স্বতন্ত্র ও বিশ্বাসযোগ্য পরিচয় গড়ে তোলা।' },
 ];
 
 const WHY_CONNECT_CARDS = [
@@ -488,6 +488,7 @@ const DEFAULT_SITE = {
     termsBody: 'Independent Distributor Notice: এটি ওমর ফারুক ভূঁইয়ানের ব্যক্তিগত ও স্বাধীন ডিস্ট্রিবিউটর প্ল্যাটফর্ম; এটি DXN Holdings Bhd-এর কর্পোরেট ওয়েবসাইট নয়।\n\nNo Income Guarantee: এই ওয়েবসাইটে কোনো নিশ্চিত আয়, নির্দিষ্ট পদোন্নতি বা আর্থিক স্বাধীনতার প্রতিশ্রুতি দেওয়া হয় না। যেকোনো ব্যবসায়িক ফলাফল ব্যক্তির নিজস্ব প্রচেষ্টা, দক্ষতা এবং সময় দেওয়ার ওপর নির্ভরশীল।\n\nMedical Disclaimer: গ্যানোডার্মা বা DXN-এর কোনো পণ্য কোনো রোগ নিরাময়, চিকিৎসা বা প্রতিরোধের ওষুধ নয়। স্বাস্থ্যগত যেকোনো বিষয়ে নিবন্ধিত চিকিৎসকের পরামর্শ নিন।'
   }
 };
+const renumberCaps = (items) => items.filter((c) => !['c1','c2','c15','c16','c17'].includes(c.id)).map((c, i) => ({ ...c, num: String(i + 1).padStart(2, '0') }));
 const mergeSite = (saved) => {
   if (!saved) return DEFAULT_SITE;
   const out = { ...DEFAULT_SITE, ...saved, texts: { ...DEFAULT_SITE.texts, ...(saved.texts || {}) } };
@@ -3100,7 +3101,7 @@ export default function App() {
   const contactRef = useRef(null);
 
   const [profile, setProfile] = useState(() => (db ? DEFAULT_PROFILE : { ...DEFAULT_PROFILE, ...lsLoad('profile', {}), heroHeadlineBn: '', heroSubheadingBn: '' }));
-  const [capabilities, setCapabilities] = useState(() => (db ? DEFAULT_CAPABILITIES : lsLoad('capabilities', DEFAULT_CAPABILITIES).filter((c) => !['c1','c2','c15','c16','c17'].includes(c.id))));
+  const [capabilities, setCapabilities] = useState(() => (db ? DEFAULT_CAPABILITIES : renumberCaps(lsLoad('capabilities', DEFAULT_CAPABILITIES))));
   const [site, setSite] = useState(() => mergeSite(db ? null : lsLoad('site', null)));
   const [media, setMedia] = useState(() => (db ? [] : lsLoad('media', [])));
   const [chapters, setChapters] = useState(() => (db ? DEFAULT_DXN_CHAPTERS : lsLoad('chapters', DEFAULT_DXN_CHAPTERS)));
@@ -3204,7 +3205,7 @@ export default function App() {
       const art = docs.find((d) => d.id === 'dxnArticle');
       if (art?.chapters?.length) setChapters(art.chapters);
       const sk = docs.find((d) => d.id === 'skillsList');
-      if (sk?.items?.length) setCapabilities(sk.items.filter((c) => !['c1','c2','c15','c16','c17'].includes(c.id)));
+      if (sk?.items?.length) setCapabilities(renumberCaps(sk.items));
       const pr = docs.find((d) => d.id === 'productsList');
       if (pr?.items?.length) setProducts(pr.items);
       const sc = docs.find((d) => d.id === 'siteContent');

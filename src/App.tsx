@@ -1320,12 +1320,18 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-7">
-              <EyebrowPill>{profile.primaryTitle} • {profile.location}</EyebrowPill>
+              <EyebrowPill>Welcome to My Official Website</EyebrowPill>
 
-              <h1 className="mt-5 text-[42px] sm:text-6xl lg:text-[68px] font-extrabold leading-[1.04] tracking-tight bg-gradient-to-r from-white via-white to-[#D7BD91] bg-clip-text text-transparent">
-                {profile.fullName}
+              <h1 className="mt-6 text-[44px] sm:text-6xl lg:text-[72px] font-extrabold leading-[1.02] tracking-tight">
+                <span className="block text-white">Build Your Future</span>
+                <span className="block bg-gradient-to-r from-[#D7BD91] via-[#e8d5ae] to-[#8d6bf0] bg-clip-text text-transparent">
+                  With DXN.
+                </span>
               </h1>
-              <div className="mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-[#D7BD91] to-[#7c56e8]" />
+              <div className="mt-6 flex items-center gap-2">
+                <div className="h-1 w-24 rounded-full bg-gradient-to-r from-[#D7BD91] to-[#7c56e8]" />
+                <div className="h-1.5 w-1.5 rounded-full bg-[#D7BD91]" />
+              </div>
 
               {profile.heroHeadlineBn ? (
                 <p className="mt-5 text-2xl sm:text-3xl font-bold leading-snug text-white max-w-2xl">

@@ -76,7 +76,7 @@ const DEFAULT_PROFILE = {
   heroHeadlineBn: '',
   heroSubheadingBn: '',
   introHeadlineBn: 'পরিচয়ের চেয়েও গুরুত্বপূর্ণ হলো কাজের ধরন, দৃষ্টিভঙ্গি ও মানুষের পাশে থাকার মানসিকতা।',
-  bioBn: 'আমি ওমর ফারুক ভূঁইয়ান—বাংলাদেশ থেকে কাজ করা একজন DXN Brand Ambassador & Distributor Partner, ডিস্ট্রিবিউটর এবং টিম লিডার। ২ বছরের অভিজ্ঞতায় আমার টিমে ১০,০০০+ সদস্য যুক্ত হয়েছেন। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা। আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।',
+  bioBn: 'আমি ওমর ফারুক ভূঁইয়ান—বাংলাদেশ থেকে কাজ করা একজন DXN Brand Ambassador & Distributor Partner, ডিস্ট্রিবিউটর এবং টিম লিডার। আমার লক্ষ্য হলো নতুন ও আগ্রহী ব্যক্তিদের কাছে DXN-এর পণ্য, ডাইরেক্ট সেলিং কাঠামো এবং সঠিক রেজিস্ট্রেশন প্রক্রিয়া সহজ ও স্বচ্ছভাবে তুলে ধরা।',
   seoTitle: 'Omar Faruk Bhuiyan | DXN Brand Ambassador & Distributor Partner & Team Leader in Bangladesh',
   seoDescription: 'Official personal brand headquarters of Omar Faruk Bhuiyan, DXN Brand Ambassador & Distributor Partner and Team Leader in Bangladesh. Learn about DXN, products, registration, and book a personal meeting.',
   canonicalUrl: 'https://omarfarukbhuiya.com',
@@ -489,6 +489,7 @@ const DEFAULT_SITE = {
   }
 };
 const renumberCaps = (items) => items.filter((c) => !['c1','c2','c15','c16','c17'].includes(c.id)).map((c, i) => ({ ...c, num: String(i + 1).padStart(2, '0') }));
+const cleanBio = (bio) => (typeof bio === 'string' ? bio.replace(' ২ বছরের অভিজ্ঞতায় আমার টিমে ১০,০০০+ সদস্য যুক্ত হয়েছেন।', '').replace(' আমি বিশ্বাস করি, সঠিক তথ্য, নিয়মিত শেখা এবং পারস্পরিক সহযোগিতার মাধ্যমেই একটি সুস্থ ও পেশাদার টিম কালচার গড়ে ওঠে।', '') : bio);
 const mergeSite = (saved) => {
   if (!saved) return DEFAULT_SITE;
   const out = { ...DEFAULT_SITE, ...saved, texts: { ...DEFAULT_SITE.texts, ...(saved.texts || {}) } };
@@ -1415,9 +1416,6 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
               </div>
               <div className="lg:col-span-7 space-y-5 text-base text-[#C5C7D2] leading-[1.85]">
                 <p>{profile.bioBn}</p>
-                <p>
-                  DXN-এর মতো আন্তর্জাতিক ডাইরেক্ট সেলিং প্ল্যাটফর্মে যুক্ত হওয়ার আগে একজন মানুষের সবচেয়ে বেশি প্রয়োজন সঠিক তথ্য, পণ্য সম্পর্কে স্পষ্ট ধারণা এবং একজন দায়িত্বশীল গাইড। আমরা অতিরঞ্জিত প্রতিশ্রুতির বদলে বাস্তবসম্মত শেখা, নৈতিক বিপণন এবং ধারাবাহিক টিম সাপোর্টে বিশ্বাস করি।
-                </p>
                 <div className="pt-2 flex flex-wrap gap-3.5">
                   <button
                     type="button"
@@ -3100,7 +3098,7 @@ export default function App() {
   const [toast, setToast] = useState('');
   const contactRef = useRef(null);
 
-  const [profile, setProfile] = useState(() => (db ? DEFAULT_PROFILE : { ...DEFAULT_PROFILE, ...lsLoad('profile', {}), heroHeadlineBn: '', heroSubheadingBn: '' }));
+  const [profile, setProfile] = useState(() => (db ? DEFAULT_PROFILE : (() => { const p = { ...DEFAULT_PROFILE, ...lsLoad('profile', {}), heroHeadlineBn: '', heroSubheadingBn: '' }; p.bioBn = cleanBio(p.bioBn); return p; })()));
   const [capabilities, setCapabilities] = useState(() => (db ? DEFAULT_CAPABILITIES : renumberCaps(lsLoad('capabilities', DEFAULT_CAPABILITIES))));
   const [site, setSite] = useState(() => mergeSite(db ? null : lsLoad('site', null)));
   const [media, setMedia] = useState(() => (db ? [] : lsLoad('media', [])));
@@ -3197,7 +3195,7 @@ export default function App() {
 
     sub('settings', (docs) => {
       const prof = docs.find((d) => d.id === 'profile');
-      if (prof) setProfile((prev) => ({ ...prev, ...prof, heroHeadlineBn: '', heroSubheadingBn: '' }));
+      if (prof) setProfile((prev) => { const p = { ...prev, ...prof, heroHeadlineBn: '', heroSubheadingBn: '' }; p.bioBn = cleanBio(p.bioBn); return p; });
       const mSet = docs.find((d) => d.id === 'meetingSettings');
       if (mSet) setMeetingSettings((prev) => ({ ...prev, ...mSet }));
     });

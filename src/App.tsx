@@ -1314,23 +1314,26 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Copy */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7">
               <EyebrowPill>{profile.primaryTitle} • {profile.location}</EyebrowPill>
 
-              <div>
-                <div className="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#A7A9B4]">
-                  {profile.fullName}
-                </div>
-                <h1 className="mt-3 text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.2] text-white tracking-tight">
-                  {profile.heroHeadlineBn}
-                </h1>
-              </div>
+              <h1 className="mt-5 text-[42px] sm:text-6xl lg:text-[68px] font-extrabold leading-[1.04] tracking-tight bg-gradient-to-r from-white via-white to-[#D7BD91] bg-clip-text text-transparent">
+                {profile.fullName}
+              </h1>
+              <div className="mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-[#D7BD91] to-[#7c56e8]" />
 
-              <p className="text-base sm:text-[17px] text-[#A7A9B4] leading-[1.8] max-w-2xl">
-                {profile.heroSubheadingBn}
-              </p>
+              {profile.heroHeadlineBn ? (
+                <p className="mt-5 text-2xl sm:text-3xl font-bold leading-snug text-white max-w-2xl">
+                  {profile.heroHeadlineBn}
+                </p>
+              ) : null}
+              {profile.heroSubheadingBn ? (
+                <p className="mt-4 text-base sm:text-[17px] text-[#A7A9B4] leading-[1.8] max-w-2xl">
+                  {profile.heroSubheadingBn}
+                </p>
+              ) : null}
               {(site.heroBadges || []).length > 0 && (
-                <div className="flex flex-wrap gap-2">
+                <div className="mt-6 flex flex-wrap gap-2">
                   {site.heroBadges.map((b, i) => (
                     <span key={b.id || i} className="px-3 py-1.5 rounded-full bg-[#161822] border border-[#D7BD91]/30 text-xs text-[#D7BD91] font-medium">
                       {b.value ? <strong className="text-white mr-1">{b.value}</strong> : null}{b.label}
@@ -1340,7 +1343,7 @@ function HomePage({ profile, capabilities, navigate, onCopy, onSendMessage, cont
               )}
 
               {/* Signature 3-Button Row + Subtle Link */}
-              <div className="pt-2 space-y-4">
+              <div className="mt-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-3.5">
                   <a
                     href={profile.registrationUrl}
